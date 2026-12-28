@@ -86,7 +86,6 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px}
 <div class="top"><div class="in">
   <b>Sample Hospital Pharmacy</b>
   <div class="acts">
-    <button class="lang" id="lang" type="button" aria-label="Switch language">हिंदी</button>
     <a class="btn ghost call-t" href="tel:+910000000000" data-i18n="call">Call</a>
     <a class="btn" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -206,10 +205,10 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
   document.getElementById("q").placeholder=t("search");
-  document.getElementById("lang").textContent=l==="en"?"हिंदी":"English";
+
   render();hist();
 }
-document.getElementById("lang").onclick=function(){setLang(lang==="en"?"hi":"en")};
+
 document.getElementById("q").oninput=render;
 document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){
   filter=b.dataset.f;document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()}});
