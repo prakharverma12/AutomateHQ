@@ -181,6 +181,43 @@ main{gap:clamp(12px,1.3vw,24px)}
 .hero h1{font-size:clamp(34px,5.4vw,96px)}
 .hero p{font-size:clamp(16px,1.25vw,24px)}
 .stat b{font-size:clamp(28px,2.6vw,48px)}
+
+/* catalogue */
+.cats{display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;padding:4px 2px 12px;margin:16px -2px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(84px,8.5vw,120px);padding:12px 6px;border:0;border-radius:18px;
+  background:transparent;color:var(--ink);font:500 13px/1.25 var(--font);text-align:center;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.cat:hover{background:var(--surface)}
+.cat:active{transform:scale(.95)}
+.cat .bub{width:clamp(52px,4.6vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--card);
+  box-shadow:0 6px 16px -6px var(--c);transition:transform .3s var(--ease)}
+.cat .bub svg{width:46%;height:46%}
+.cat small{color:var(--muted);font-size:12px}
+.cat[aria-pressed="true"]{background:var(--surface)}
+.cat[aria-pressed="true"] .bub{transform:scale(1.08);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tools .search{flex:1 1 280px;margin:0}
+.tools .filters{margin:0}
+.count{margin:18px 0 12px;font-size:14px;color:var(--muted)}
+.count b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,14vw,220px),1fr));gap:clamp(10px,1.2vw,20px)}
+.prod{display:flex;flex-direction:column;border-radius:18px;background:var(--card);box-shadow:0 0 0 .5px var(--line);overflow:hidden;
+  animation:in .45s var(--ease) both;animation-delay:calc(var(--i) * 35ms);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.prod:hover{transform:translateY(-4px);box-shadow:0 0 0 .5px var(--line),0 18px 36px -18px rgba(0,0,0,.28)}
+.prod .art{aspect-ratio:4/3;background:linear-gradient(160deg,var(--t1),var(--t2));display:grid;place-items:center;position:relative}
+.prod .art svg{width:86%;height:86%;transition:transform .5s var(--ease)}
+.prod:hover .art svg{transform:scale(1.05) rotate(-1deg)}
+.prod .art .st{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.prod.out .art svg{filter:grayscale(.85);opacity:.55}
+.prod .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.prod .cl{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--c);text-transform:uppercase}
+.prod b{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.prod .salt{font-size:13px;line-height:1.35}
+.prod .pr{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.prod .pr strong{font-size:20px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.prod .pr span{font-size:12px;color:var(--muted)}
+.prod .ask{margin-top:8px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none}
+.prod .ask:hover{text-decoration:underline}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -253,6 +290,8 @@ main{gap:clamp(12px,1.3vw,24px)}
       <div class="card-h"><span class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg></span><h2 data-i18n="stock">Medicine stock</h2></div>
       <span class="upd"><span data-i18n="upd">Last updated</span>: <b id="updated"></b></span>
     </div>
+    <div class="cats" id="cats" role="group" aria-label="Shop by category"></div>
+    <div class="tools">
     <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search by brand or salt name" aria-label="Search medicine"></div>
     <div class="filters seg" role="group" aria-label="Filter by availability"><i></i>
@@ -261,7 +300,9 @@ main{gap:clamp(12px,1.3vw,24px)}
       <button type="button" data-f="low" aria-pressed="false" data-i18n="low">Low stock</button>
       <button type="button" data-f="out" aria-pressed="false" data-i18n="out">Out of stock</button>
     </div>
-    <div class="list" id="rows" aria-live="polite"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="rows"></div>
     <p class="req"><span data-i18n="pricenote">Prices shown are MRP; the bill may carry a discount.</span> <span data-i18n="weekly">Updated every week from the billing system.</span> <span data-i18n="notlisted">Medicine not listed?</span> <a href="https://wa.me/910000000000?text=Is%20this%20medicine%20available%3A%20" target="_blank" rel="noopener" data-i18n="ask">Ask on WhatsApp</a></p>
   </section>
 
@@ -291,14 +332,14 @@ main{gap:clamp(12px,1.3vw,24px)}
 <script>
 // Sample stock. In the product this comes from the pharmacy's weekly billing export.
 var STOCK=[
- ["Dolo 650","Paracetamol","650 mg tablet","in","₹33.6 / strip of 15"],["Augmentin 625 Duo","Amoxicillin + Clavulanic acid","625 mg tablet","in","₹223 / strip of 10"],
- ["Pan 40","Pantoprazole","40 mg tablet","in","₹155 / strip of 15"],["Emeset","Ondansetron","4 mg/2 ml injection","low","₹18 / vial"],
- ["Monocef","Ceftriaxone","1 g injection","in","₹62 / vial"],["Glycomet 500","Metformin","500 mg tablet","in","₹26 / strip of 20"],
- ["Lantus","Insulin glargine","100 IU/ml pen","low","₹705 / pen"],["Atorva 10","Atorvastatin","10 mg tablet","in","₹106 / strip of 15"],
- ["NS 500 ml","Sodium chloride 0.9%","500 ml IV","in","₹38 / bottle"],["Azithral 500","Azithromycin","500 mg tablet","out","₹119 / strip of 5"],
- ["Okacet","Cetirizine","10 mg tablet","in","₹21 / strip of 10"],["Voveran","Diclofenac","75 mg/3 ml injection","in","₹14 / ampoule"],
- ["Telma 40","Telmisartan","40 mg tablet","in","₹230 / strip of 30"],["Shelcal 500","Calcium + Vitamin D3","tablet","low","₹132 / strip of 15"],
- ["Meftal Spas","Mefenamic acid + Dicyclomine","tablet","in","₹50 / strip of 10"],["Clexane 40","Enoxaparin","40 mg injection","out","₹393 / syringe"]
+ ["Dolo 650","Paracetamol","650 mg tablet","in","₹33.6 / strip of 15","pain"],["Augmentin 625 Duo","Amoxicillin + Clavulanic acid","625 mg tablet","in","₹223 / strip of 10","anti"],
+ ["Pan 40","Pantoprazole","40 mg tablet","in","₹155 / strip of 15","gastro"],["Emeset","Ondansetron","4 mg/2 ml injection","low","₹18 / vial","gastro"],
+ ["Monocef","Ceftriaxone","1 g injection","in","₹62 / vial","anti"],["Glycomet 500","Metformin","500 mg tablet","in","₹26 / strip of 20","diab"],
+ ["Lantus","Insulin glargine","100 IU/ml pen","low","₹705 / pen","diab"],["Atorva 10","Atorvastatin","10 mg tablet","in","₹106 / strip of 15","heart"],
+ ["NS 500 ml","Sodium chloride 0.9%","500 ml IV","in","₹38 / bottle","iv"],["Azithral 500","Azithromycin","500 mg tablet","out","₹119 / strip of 5","anti"],
+ ["Okacet","Cetirizine","10 mg tablet","in","₹21 / strip of 10","allergy"],["Voveran","Diclofenac","75 mg/3 ml injection","in","₹14 / ampoule","pain"],
+ ["Telma 40","Telmisartan","40 mg tablet","in","₹230 / strip of 30","heart"],["Shelcal 500","Calcium + Vitamin D3","tablet","low","₹132 / strip of 15","vit"],
+ ["Meftal Spas","Mefenamic acid + Dicyclomine","tablet","in","₹50 / strip of 10","pain"],["Clexane 40","Enoxaparin","40 mg injection","out","₹393 / syringe","heart"]
 ];
 var T={en:{},hi:{demo:"डेमो पेज – नीचे दिए सभी नाम, नंबर और फोटो नमूना हैं, असली फार्मेसी नहीं",call:"कॉल करें",
  sub:"सैंपल मल्टीस्पेशलिटी हॉस्पिटल, कानपुर नगर की इन-हाउस फार्मेसी",open:"24 × 7 खुला",pay:"नकद · UPI · कार्ड",nosale:"दवाएं ऑनलाइन नहीं बेची जातीं",
@@ -310,26 +351,72 @@ var T={en:{},hi:{demo:"डेमो पेज – नीचे दिए सभ�
  hist:"साप्ताहिक अपडेट रिकॉर्ड",histnote:"हर सप्ताह का अपलोड तारीख के साथ सुरक्षित रहता है।",counter:"काउंटर पर",
  qrnote:"यह QR कोड और वेबसाइट पता फार्मेसी काउंटर पर लगाया गया है।",about:"इस पेज के बारे में",
  disc:"यह पेज उत्तर प्रदेश खाद्य सुरक्षा एवं औषधि प्रशासन के 1 अक्टूबर 2026 के आदेश के अंतर्गत प्रकाशित है। इसे AutomateHQ, एक स्वतंत्र सेवा प्रदाता, संचालित करता है। यह FSDA या सरकारी पोर्टल नहीं है।",
- items:"दवाएं",day:"दिन",days:"दिन",today:"आज",mrp:"MRP",pricenote:"दाम MRP हैं, बिल पर छूट अलग हो सकती है।"}};
+ items:"दवाएं",day:"दिन",days:"दिन",today:"आज",mrp:"MRP",allcat:"सभी दवाएं",c_pain:"बुखार और दर्द",c_anti:"एंटीबायोटिक",c_gastro:"पेट और उल्टी",c_diab:"डायबिटीज़",c_heart:"हृदय और BP",c_allergy:"एलर्जी",c_vit:"विटामिन और कैल्शियम",c_iv:"IV फ्लूइड",pricenote:"दाम MRP हैं, बिल पर छूट अलग हो सकती है।"}};
 var lang="en",filter="all";
 document.querySelectorAll("[data-i18n]").forEach(function(el){T.en[el.dataset.i18n]=el.textContent});
-T.en.search=document.getElementById("q").placeholder;T.en.items="items";T.en.day="day";T.en.days="days";T.en.today="Today";T.en.mrp="MRP";
+T.en.search=document.getElementById("q").placeholder;T.en.items="items";T.en.day="day";T.en.days="days";T.en.today="Today";T.en.mrp="MRP";T.en.allcat="All medicines";
 function t(k){return (T[lang][k]||T.en[k])}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-// Small icon for each dosage form.
-var ICON={
- tab:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#0a84ff" opacity=".9"/><path d="M6.5 17.5l11-11" stroke="#fff" stroke-width="1.6"/></svg>',
- inj:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff375f" stroke-width="2" stroke-linecap="round"><path d="M18 2l4 4M20 4l-9.5 9.5M8 11l5 5M14.5 6.5l3 3M6 17l-4 4"/></svg>',
- pen:'<svg viewBox="0 0 24 24" fill="none" stroke="#af52de" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="16" height="6" rx="2" transform="rotate(-45 12 12)" fill="#af52de" fill-opacity=".2"/><path d="M18 6l2-2"/></svg>',
- iv:'<svg viewBox="0 0 24 24" fill="none" stroke="#30b0c7" stroke-width="2" stroke-linecap="round"><path d="M7 3h10v11a5 5 0 01-10 0z" fill="#30b0c7" fill-opacity=".2"/><path d="M12 19v3M10 8h4"/></svg>'};
+// Categories, Amazon-style. The colour drives the tile, the card label and the pack art.
+var CATS=[
+ ["pain","Fever & pain","#ff6b3d",'<path d="M12 3a2 2 0 012 2v9a4 4 0 11-4 0V5a2 2 0 012-2z"/><path d="M12 9v6"/>'],
+ ["anti","Antibiotics","#0a84ff",'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'],
+ ["gastro","Stomach & nausea","#34c759",'<path d="M9 3v4c0 2-3 3-3 7a6 6 0 0012 0c0-3-2-4-4-4h-1"/>'],
+ ["diab","Diabetes","#af52de",'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>'],
+ ["heart","Heart & BP","#ff2d55",'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>'],
+ ["allergy","Allergy","#30b0c7",'<path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/>'],
+ ["vit","Vitamins & calcium","#ffb800",'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+ ["iv","IV fluids","#5e5ce6",'<path d="M8 3h8v9a4 4 0 01-8 0z"/><path d="M12 16v5M10 7h4"/>']];
+var CAT={};CATS.forEach(function(c){CAT[c[0]]={name:c[1],c:c[2],ic:c[3]}});
+var cat="all";
 function kind(f){f=f.toLowerCase();return f.indexOf("inject")>-1?"inj":f.indexOf("pen")>-1?"pen":f.indexOf(" iv")>-1?"iv":"tab"}
+function catName(k){return k==="all"?t("allcat"):(T[lang]["c_"+k]||CAT[k].name)}
+
+// Drawn pack art, so no brand's product photo is copied. Each dosage form has its own shape.
+var FONT='font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"';
+// Long names are squeezed to fit the label instead of overflowing it.
+function fit(n,max,w){return n.length>max?' textLength="'+w+'" lengthAdjust="spacingAndGlyphs"':''}
+function art(r){var c=CAT[r[5]].c,n=esc(r[0]),st=esc(r[2]),k=kind(r[2]);
+ if(k==="tab")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="96" cy="134" rx="66" ry="6" fill="#000" opacity=".12"/>'+
+  '<path d="M30 36l22-14h118l-22 14z" fill="#fff" opacity=".85"/><path d="M148 36l22-14v88l-22 14z" fill="'+c+'" opacity=".6"/>'+
+  '<rect x="30" y="36" width="118" height="88" rx="3" fill="#fff"/><rect x="30" y="36" width="118" height="20" fill="'+c+'"/>'+
+  '<rect x="30" y="110" width="118" height="14" fill="'+c+'" opacity=".18"/>'+
+  '<text x="38" y="50" '+FONT+' font-size="8" font-weight="700" fill="#fff" letter-spacing="1">Rx</text>'+
+  '<text x="38" y="80" '+FONT+' font-size="15" font-weight="700" fill="#1d1d1f"'+fit(r[0],11,102)+'>'+n+'</text>'+
+  '<text x="38" y="97" '+FONT+' font-size="9" fill="#6e6e73">'+st+'</text></svg>';
+ if(k==="inj")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="140" rx="34" ry="5" fill="#000" opacity=".12"/>'+
+  '<rect x="84" y="12" width="32" height="16" rx="3" fill="'+c+'"/><rect x="88" y="26" width="24" height="10" fill="#c7c7cc"/>'+
+  '<path d="M70 42q0-6 6-6h48q6 0 6 6v88q0 8-8 8H78q-8 0-8-8z" fill="#fff" opacity=".96" stroke="#d2d2d7"/>'+
+  '<rect x="70" y="64" width="60" height="48" fill="'+c+'" opacity=".14"/><rect x="70" y="64" width="60" height="7" fill="'+c+'"/>'+
+  '<text x="100" y="91" text-anchor="middle" '+FONT+' font-size="11" font-weight="700" fill="#1d1d1f"'+fit(r[0],7,50)+'>'+n+'</text>'+
+  '<text x="100" y="104" text-anchor="middle" '+FONT+' font-size="6.5" fill="#6e6e73"'+fit(r[2],12,50)+'>'+st+'</text>'+
+  '<path d="M75 46v14M75 116v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
+ if(k==="pen")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="126" rx="80" ry="5" fill="#000" opacity=".1"/>'+
+  '<g transform="rotate(-14 100 75)"><rect x="14" y="62" width="44" height="26" rx="10" fill="'+c+'"/><rect x="52" y="60" width="116" height="30" rx="8" fill="#fff" stroke="#d2d2d7"/>'+
+  '<rect x="150" y="64" width="24" height="22" rx="6" fill="'+c+'" opacity=".8"/><rect x="112" y="66" width="30" height="18" rx="3" fill="'+c+'" opacity=".18"/>'+
+  '<text x="62" y="80" '+FONT+' font-size="12" font-weight="700" fill="#1d1d1f">'+n+'</text></g></svg>';
+ return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="142" rx="36" ry="5" fill="#000" opacity=".12"/>'+
+  '<rect x="90" y="6" width="20" height="12" rx="3" fill="'+c+'"/><path d="M70 26q0-8 8-8h44q8 0 8 8v100q0 12-12 12H82q-12 0-12-12z" fill="#fff" opacity=".92" stroke="#d2d2d7"/>'+
+  '<path d="M72 74h56v52q0 12-12 12H84q-12 0-12-12z" fill="'+c+'" opacity=".2"/>'+
+  '<rect x="76" y="38" width="48" height="28" rx="3" fill="#fff" stroke="'+c+'"/><text x="100" y="56" text-anchor="middle" '+FONT+' font-size="9" font-weight="700" fill="#1d1d1f">'+n+'</text></svg>'}
+
+function cats(){var counts={all:STOCK.length};STOCK.forEach(function(r){counts[r[5]]=(counts[r[5]]||0)+1});
+ var all=["all","All","",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'];
+ document.getElementById("cats").innerHTML=[all].concat(CATS).map(function(c){
+  return '<button type="button" class="cat" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'" style="--c:'+(c[0]==="all"?"var(--ink)":c[2])+'"><span class="bub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+c[3]+'</svg></span>'+catName(c[0])+'<small>'+counts[c[0]]+'</small></button>'}).join("");
+ document.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){cat=b.dataset.c;cats();render()}})}
 
 function render(){
   var q=document.getElementById("q").value.toLowerCase().trim();
-  var rows=STOCK.filter(function(r){return (filter==="all"||r[3]===filter)&&(r[0]+" "+r[1]).toLowerCase().indexOf(q)>-1});
-  document.getElementById("rows").innerHTML=rows.length?rows.map(function(r,i){
-    return '<div class="row" style="--i:'+i+'"><span class="pill">'+ICON[kind(r[2])]+'</span><div><b>'+esc(r[0])+'</b><span class="salt">'+esc(r[1])+' · '+esc(r[2])+'</span></div><span class="end"><span class="mrp">'+t("mrp")+' '+esc(r[4])+'</span><span class="st '+r[3]+'-s">'+t(r[3])+'</span></span></div>'}).join("")
+  var rows=STOCK.filter(function(r){return (cat==="all"||r[5]===cat)&&(filter==="all"||r[3]===filter)&&(r[0]+" "+r[1]).toLowerCase().indexOf(q)>-1});
+  document.getElementById("count").innerHTML='<b>'+esc(catName(cat))+'</b> · '+rows.length+' '+t("items");
+  document.getElementById("rows").innerHTML=rows.length?rows.map(function(r,i){var c=CAT[r[5]],p=r[4].split(" / ");
+    return '<article class="prod'+(r[3]==="out"?" out":"")+'" style="--i:'+i+';--c:'+c.c+';--t1:'+c.c+'14;--t2:'+c.c+'38">'+
+     '<div class="art">'+art(r)+'<span class="st '+r[3]+'-s">'+t(r[3])+'</span></div>'+
+     '<div class="bd"><span class="cl">'+esc(catName(r[5]))+'</span><b>'+esc(r[0])+'</b><span class="salt">'+esc(r[1])+'</span><span class="salt">'+esc(r[2])+'</span>'+
+     '<div class="pr"><strong>'+esc(p[0])+'</strong><span>'+t("mrp")+(p[1]?' · '+esc(p[1]):'')+'</span></div>'+
+     '<a class="ask" target="_blank" rel="noopener" href="https://wa.me/910000000000?text='+encodeURIComponent("Is "+r[0]+" available?")+'">'+t("ask")+' →</a></div></article>'}).join("")
     :'<div class="empty">—</div>';
 }
 // Sliding pill for iOS-style segmented controls.
@@ -340,7 +427,7 @@ function setLang(l){
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
   document.getElementById("q").placeholder=t("search");
   document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-  render();hist();ago();document.querySelectorAll(".seg").forEach(slide);
+  cats();render();hist();ago();document.querySelectorAll(".seg").forEach(slide);
 }
 document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 document.getElementById("q").oninput=render;
