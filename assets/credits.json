@@ -103,5 +103,200 @@
       "Cropped and resized to 1600x700 for the demo page header."
     ],
     "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-all.jpg",
+    "media": "image",
+    "title": "Pill Organizer With Vitamins And Medicines.jpg",
+    "creator": "Stevepb",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-pain.jpg",
+    "media": "image",
+    "title": "Vitamin D pills.jpg",
+    "creator": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Vitamin_D_pills.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-anti.jpg",
+    "media": "image",
+    "title": "Amoxicillin 500mg capsules on a plate (Sandoz).jpg",
+    "creator": "Henrysz",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Amoxicillin_500mg_capsules_on_a_plate_(Sandoz).jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-gastro.jpg",
+    "media": "image",
+    "title": "Valaciclovir Blister packs.jpg",
+    "creator": "Hanabishi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Valaciclovir_Blister_packs.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-allergy.jpg",
+    "media": "image",
+    "title": "Blister of tablets.jpg",
+    "creator": "Tarasna0922",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Blister_of_tablets.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/form-tab.jpg",
+    "media": "image",
+    "title": "Blister of tablets.jpg",
+    "creator": "Tarasna0922",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Blister_of_tablets.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-diab.jpg",
+    "media": "image",
+    "title": "Inzulínová pera.jpg",
+    "creator": "Mr Hyde at Czech Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Inzul%C3%ADnov%C3%A1_pera.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-heart.jpg",
+    "media": "image",
+    "title": "Glucometer for diabetes.jpg",
+    "creator": "Fatimah Bello",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Glucometer_for_diabetes.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-vit.jpg",
+    "media": "image",
+    "title": "Vitamin C supplements 2.jpg",
+    "creator": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Vitamin_C_supplements_2.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/cat-iv.jpg",
+    "media": "image",
+    "title": "ICU IV 1.jpg",
+    "creator": "Calleamanecer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/form-iv.jpg",
+    "media": "image",
+    "title": "ICU IV 1.jpg",
+    "creator": "Calleamanecer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/form-inj.jpg",
+    "media": "image",
+    "title": "Ergocalciferol for injection.jpg",
+    "creator": "Whispyhistory",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Ergocalciferol_for_injection.jpg",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
+  },
+  {
+    "file": "assets/stock/form-pen.jpg",
+    "media": "image",
+    "title": "Insulin pen 2.JPG",
+    "creator": "No machine-readable author provided. PerPlex assumed (based on copyright claims)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Insulin_pen_2.JPG",
+    "via": "Wikimedia Commons",
+    "notes": [
+      "Cropped for the demo stock catalogue."
+    ],
+    "saved": "2026-12-28"
   }
 ]

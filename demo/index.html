@@ -52,7 +52,8 @@ a{color:inherit}
 .theme-t:hover{background:var(--surface)}
 .theme-t:active{transform:rotate(40deg) scale(.9)}
 
-main{max-width:960px;margin:0 auto;padding:16px 16px 64px;display:grid;gap:16px}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card,.grid2>*{min-width:0}
 
 /* hero */
 .hero{position:relative;border-radius:28px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;color:#fff;isolation:isolate;box-shadow:var(--shadow)}
@@ -153,6 +154,7 @@ input[type=search]:focus{outline:none;box-shadow:0 0 0 3px rgba(10,132,255,.4)}
 
 footer{max-width:960px;margin:0 auto;padding:0 16px 48px;text-align:center}
 footer a{color:var(--accent);text-decoration:none}
+.credits{margin-top:8px;font-size:11px;opacity:.8}
 
 /* reveal on scroll (only when JS has marked the page) */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -185,16 +187,16 @@ main{gap:clamp(12px,1.3vw,24px)}
 /* catalogue */
 .cats{display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;padding:4px 2px 12px;margin:16px -2px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(84px,8.5vw,120px);padding:12px 6px;border:0;border-radius:18px;
-  background:transparent;color:var(--ink);font:500 13px/1.25 var(--font);text-align:center;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
-.cat:hover{background:var(--surface)}
-.cat:active{transform:scale(.95)}
-.cat .bub{width:clamp(52px,4.6vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--card);
-  box-shadow:0 6px 16px -6px var(--c);transition:transform .3s var(--ease)}
-.cat .bub svg{width:46%;height:46%}
-.cat small{color:var(--muted);font-size:12px}
-.cat[aria-pressed="true"]{background:var(--surface)}
-.cat[aria-pressed="true"] .bub{transform:scale(1.08);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.cat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:clamp(104px,9.5vw,150px);padding:0;border:0;
+  background:transparent;color:var(--ink);font:500 13px/1.3 var(--font);text-align:left;cursor:pointer}
+.cat .ph{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface);position:relative;
+  box-shadow:0 0 0 .5px var(--line);transition:box-shadow .25s var(--ease)}
+.cat .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .3s}
+.cat:hover .ph img{transform:scale(1.06)}
+.cat small{color:var(--muted);font-size:12px;font-weight:400;margin-top:-6px}
+.cat[aria-pressed="true"] .ph{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.cat[aria-pressed="false"] .ph img{filter:saturate(.9)}
+.cat:active .ph{transform:scale(.97)}
 .tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .tools .search{flex:1 1 280px;margin:0}
 .tools .filters{margin:0}
@@ -204,13 +206,13 @@ main{gap:clamp(12px,1.3vw,24px)}
 .prod{display:flex;flex-direction:column;border-radius:18px;background:var(--card);box-shadow:0 0 0 .5px var(--line);overflow:hidden;
   animation:in .45s var(--ease) both;animation-delay:calc(var(--i) * 35ms);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .prod:hover{transform:translateY(-4px);box-shadow:0 0 0 .5px var(--line),0 18px 36px -18px rgba(0,0,0,.28)}
-.prod .art{aspect-ratio:4/3;background:linear-gradient(160deg,var(--t1),var(--t2));display:grid;place-items:center;position:relative}
-.prod .art svg{width:86%;height:86%;transition:transform .5s var(--ease)}
-.prod:hover .art svg{transform:scale(1.05) rotate(-1deg)}
+.prod .art{aspect-ratio:4/3;background:var(--surface);position:relative;overflow:hidden}
+.prod .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.prod:hover .art img{transform:scale(1.05)}
 .prod .art .st{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.prod.out .art svg{filter:grayscale(.85);opacity:.55}
+.prod.out .art img{filter:grayscale(1);opacity:.5}
 .prod .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
-.prod .cl{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--c);text-transform:uppercase}
+.prod .cl{font-size:12px;font-weight:500;color:var(--muted)}
 .prod b{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .prod .salt{font-size:13px;line-height:1.35}
 .prod .pr{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -327,7 +329,11 @@ main{gap:clamp(12px,1.3vw,24px)}
   </section>
 </main>
 
-<footer><p class="fine">Page maintained by <a href="../">AutomateHQ</a> · UDYAM-UP-43-0217912</p></footer>
+<footer><p class="fine">Page maintained by <a href="../">AutomateHQ</a> · UDYAM-UP-43-0217912</p>
+<p class="fine credits">Photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Blister_of_tablets.jpg" target="_blank" rel="noopener">Blister of tablets</a> by Tarasna0922, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped ·
+<a href="https://commons.wikimedia.org/wiki/File:Amoxicillin_500mg_capsules_on_a_plate_(Sandoz).jpg" target="_blank" rel="noopener">Amoxicillin capsules</a> by Henrysz, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, cropped ·
+<a href="https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg" target="_blank" rel="noopener">ICU IV</a> by Calleamanecer, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped ·
+other photos are public domain or CC0.</p></footer>
 
 <script>
 // Sample stock. In the product this comes from the pharmacy's weekly billing export.
@@ -351,10 +357,10 @@ var T={en:{},hi:{demo:"डेमो पेज – नीचे दिए सभ�
  hist:"साप्ताहिक अपडेट रिकॉर्ड",histnote:"हर सप्ताह का अपलोड तारीख के साथ सुरक्षित रहता है।",counter:"काउंटर पर",
  qrnote:"यह QR कोड और वेबसाइट पता फार्मेसी काउंटर पर लगाया गया है।",about:"इस पेज के बारे में",
  disc:"यह पेज उत्तर प्रदेश खाद्य सुरक्षा एवं औषधि प्रशासन के 1 अक्टूबर 2026 के आदेश के अंतर्गत प्रकाशित है। इसे AutomateHQ, एक स्वतंत्र सेवा प्रदाता, संचालित करता है। यह FSDA या सरकारी पोर्टल नहीं है।",
- items:"दवाएं",day:"दिन",days:"दिन",today:"आज",mrp:"MRP",allcat:"सभी दवाएं",c_pain:"बुखार और दर्द",c_anti:"एंटीबायोटिक",c_gastro:"पेट और उल्टी",c_diab:"डायबिटीज़",c_heart:"हृदय और BP",c_allergy:"एलर्जी",c_vit:"विटामिन और कैल्शियम",c_iv:"IV फ्लूइड",pricenote:"दाम MRP हैं, बिल पर छूट अलग हो सकती है।"}};
+ items:"दवाएं",day:"दिन",days:"दिन",today:"आज",mrp:"MRP",allcat:"सभी दवाएं",item:"दवा",c_pain:"बुखार और दर्द",c_anti:"एंटीबायोटिक",c_gastro:"पेट और उल्टी",c_diab:"डायबिटीज़",c_heart:"हृदय और BP",c_allergy:"एलर्जी",c_vit:"विटामिन और कैल्शियम",c_iv:"IV फ्लूइड",pricenote:"दाम MRP हैं, बिल पर छूट अलग हो सकती है।"}};
 var lang="en",filter="all";
 document.querySelectorAll("[data-i18n]").forEach(function(el){T.en[el.dataset.i18n]=el.textContent});
-T.en.search=document.getElementById("q").placeholder;T.en.items="items";T.en.day="day";T.en.days="days";T.en.today="Today";T.en.mrp="MRP";T.en.allcat="All medicines";
+T.en.search=document.getElementById("q").placeholder;T.en.items="items";T.en.day="day";T.en.days="days";T.en.today="Today";T.en.mrp="MRP";T.en.allcat="All medicines";T.en.item="item";
 function t(k){return (T[lang][k]||T.en[k])}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
@@ -373,38 +379,14 @@ var cat="all";
 function kind(f){f=f.toLowerCase();return f.indexOf("inject")>-1?"inj":f.indexOf("pen")>-1?"pen":f.indexOf(" iv")>-1?"iv":"tab"}
 function catName(k){return k==="all"?t("allcat"):(T[lang]["c_"+k]||CAT[k].name)}
 
-// Drawn pack art, so no brand's product photo is copied. Each dosage form has its own shape.
-var FONT='font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"';
-// Long names are squeezed to fit the label instead of overflowing it.
-function fit(n,max,w){return n.length>max?' textLength="'+w+'" lengthAdjust="spacingAndGlyphs"':''}
-function art(r){var c=CAT[r[5]].c,n=esc(r[0]),st=esc(r[2]),k=kind(r[2]);
- if(k==="tab")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="96" cy="134" rx="66" ry="6" fill="#000" opacity=".12"/>'+
-  '<path d="M30 36l22-14h118l-22 14z" fill="#fff" opacity=".85"/><path d="M148 36l22-14v88l-22 14z" fill="'+c+'" opacity=".6"/>'+
-  '<rect x="30" y="36" width="118" height="88" rx="3" fill="#fff"/><rect x="30" y="36" width="118" height="20" fill="'+c+'"/>'+
-  '<rect x="30" y="110" width="118" height="14" fill="'+c+'" opacity=".18"/>'+
-  '<text x="38" y="50" '+FONT+' font-size="8" font-weight="700" fill="#fff" letter-spacing="1">Rx</text>'+
-  '<text x="38" y="80" '+FONT+' font-size="15" font-weight="700" fill="#1d1d1f"'+fit(r[0],11,102)+'>'+n+'</text>'+
-  '<text x="38" y="97" '+FONT+' font-size="9" fill="#6e6e73">'+st+'</text></svg>';
- if(k==="inj")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="140" rx="34" ry="5" fill="#000" opacity=".12"/>'+
-  '<rect x="84" y="12" width="32" height="16" rx="3" fill="'+c+'"/><rect x="88" y="26" width="24" height="10" fill="#c7c7cc"/>'+
-  '<path d="M70 42q0-6 6-6h48q6 0 6 6v88q0 8-8 8H78q-8 0-8-8z" fill="#fff" opacity=".96" stroke="#d2d2d7"/>'+
-  '<rect x="70" y="64" width="60" height="48" fill="'+c+'" opacity=".14"/><rect x="70" y="64" width="60" height="7" fill="'+c+'"/>'+
-  '<text x="100" y="91" text-anchor="middle" '+FONT+' font-size="11" font-weight="700" fill="#1d1d1f"'+fit(r[0],7,50)+'>'+n+'</text>'+
-  '<text x="100" y="104" text-anchor="middle" '+FONT+' font-size="6.5" fill="#6e6e73"'+fit(r[2],12,50)+'>'+st+'</text>'+
-  '<path d="M75 46v14M75 116v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
- if(k==="pen")return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="126" rx="80" ry="5" fill="#000" opacity=".1"/>'+
-  '<g transform="rotate(-14 100 75)"><rect x="14" y="62" width="44" height="26" rx="10" fill="'+c+'"/><rect x="52" y="60" width="116" height="30" rx="8" fill="#fff" stroke="#d2d2d7"/>'+
-  '<rect x="150" y="64" width="24" height="22" rx="6" fill="'+c+'" opacity=".8"/><rect x="112" y="66" width="30" height="18" rx="3" fill="'+c+'" opacity=".18"/>'+
-  '<text x="62" y="80" '+FONT+' font-size="12" font-weight="700" fill="#1d1d1f">'+n+'</text></g></svg>';
- return '<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="142" rx="36" ry="5" fill="#000" opacity=".12"/>'+
-  '<rect x="90" y="6" width="20" height="12" rx="3" fill="'+c+'"/><path d="M70 26q0-8 8-8h44q8 0 8 8v100q0 12-12 12H82q-12 0-12-12z" fill="#fff" opacity=".92" stroke="#d2d2d7"/>'+
-  '<path d="M72 74h56v52q0 12-12 12H84q-12 0-12-12z" fill="'+c+'" opacity=".2"/>'+
-  '<rect x="76" y="38" width="48" height="28" rx="3" fill="#fff" stroke="'+c+'"/><text x="100" y="56" text-anchor="middle" '+FONT+' font-size="9" font-weight="700" fill="#1d1d1f">'+n+'</text></svg>'}
-
+// Real photos (free licences, see assets/credits.json): one per dosage form for the cards,
+// one per category for the tiles. A pharmacy's own counter photos replace these in production.
+var IMG="../assets/stock/";
+function photo(r){var k=kind(r[2]),src=k==="tab"?"cat-"+r[5]:"form-"+k;
+ return '<img src="'+IMG+src+'.jpg" alt="" loading="lazy" width="640" height="480">'}
 function cats(){var counts={all:STOCK.length};STOCK.forEach(function(r){counts[r[5]]=(counts[r[5]]||0)+1});
- var all=["all","All","",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'];
- document.getElementById("cats").innerHTML=[all].concat(CATS).map(function(c){
-  return '<button type="button" class="cat" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'" style="--c:'+(c[0]==="all"?"var(--ink)":c[2])+'"><span class="bub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+c[3]+'</svg></span>'+catName(c[0])+'<small>'+counts[c[0]]+'</small></button>'}).join("");
+ document.getElementById("cats").innerHTML=["all"].concat(CATS.map(function(c){return c[0]})).map(function(k){
+  return '<button type="button" class="cat" data-c="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ph"><img src="'+IMG+'cat-'+k+'.jpg" alt="" loading="lazy" width="320" height="320"></span>'+esc(catName(k))+'<small>'+counts[k]+' '+(counts[k]===1?t("item"):t("items"))+'</small></button>'}).join("");
  document.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){cat=b.dataset.c;cats();render()}})}
 
 function render(){
@@ -413,7 +395,7 @@ function render(){
   document.getElementById("count").innerHTML='<b>'+esc(catName(cat))+'</b> · '+rows.length+' '+t("items");
   document.getElementById("rows").innerHTML=rows.length?rows.map(function(r,i){var c=CAT[r[5]],p=r[4].split(" / ");
     return '<article class="prod'+(r[3]==="out"?" out":"")+'" style="--i:'+i+';--c:'+c.c+';--t1:'+c.c+'14;--t2:'+c.c+'38">'+
-     '<div class="art">'+art(r)+'<span class="st '+r[3]+'-s">'+t(r[3])+'</span></div>'+
+     '<div class="art">'+photo(r)+'<span class="st '+r[3]+'-s">'+t(r[3])+'</span></div>'+
      '<div class="bd"><span class="cl">'+esc(catName(r[5]))+'</span><b>'+esc(r[0])+'</b><span class="salt">'+esc(r[1])+'</span><span class="salt">'+esc(r[2])+'</span>'+
      '<div class="pr"><strong>'+esc(p[0])+'</strong><span>'+t("mrp")+(p[1]?' · '+esc(p[1]):'')+'</span></div>'+
      '<a class="ask" target="_blank" rel="noopener" href="https://wa.me/910000000000?text='+encodeURIComponent("Is "+r[0]+" available?")+'">'+t("ask")+' →</a></div></article>'}).join("")
