@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Hospital Pharmacy – Demo</title>
+<meta name="description" content="Demo of a pharmacy public information page for the UP FSDA order of 1 October 2026. All data is sample data.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#eef0f3;--card:#f8f9fb;--surface:#e2e5ea;--ink:#0b0c0e;--muted:#4f5662;--line:#d5d9e0;
+  --accent:#1f2de6;--accent-press:#1622b8;--ok:#0f7a3d;--low:#a15c00;--out:#b42318;--warn-bg:#fff1c2;--warn-ink:#5c4400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1114;--card:#181b20;--surface:#22262d;--ink:#eef0f3;
+  --muted:#9aa2ae;--line:#2c313a;--accent:#7d86ff;--accent-press:#9ba2ff;--ok:#4cc38a;--low:#f0a640;--out:#ff7a6e;--warn-bg:#3a3110;--warn-ink:#f3dc8a}}
+:root[data-theme="dark"]{--bg:#0f1114;--card:#181b20;--surface:#22262d;--ink:#eef0f3;--muted:#9aa2ae;--line:#2c313a;--accent:#7d86ff;--accent-press:#9ba2ff;--ok:#4cc38a;--low:#f0a640;--out:#ff7a6e;--warn-bg:#3a3110;--warn-ink:#f3dc8a}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.demo{background:var(--warn-bg);color:var(--warn-ink);text-align:center;padding:8px 16px;font-size:14px;font-weight:500}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top b{font-size:18px;letter-spacing:-.02em}
+.acts{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;background:var(--accent);color:#fff;
+  text-decoration:none;font:500 15px/1 Jost,sans-serif;border:0;cursor:pointer}
+.btn:hover{background:var(--accent-press)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.lang{min-height:42px;padding:0 12px;background:transparent;border:1px solid var(--line);color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
+main{max-width:880px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:12px}
+.hero{background:var(--card);padding:24px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.hero p{color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:14px;padding:6px 10px;background:var(--surface)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);padding:20px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:12px;font-weight:500}
+dl{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 12px}
+dt{color:var(--muted);font-size:14px}
+dd{font-weight:500;word-break:break-word}
+.ph{display:flex;gap:16px;align-items:flex-start}
+.photo{width:88px;height:104px;flex:none;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700}
+.stock-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.upd{font-size:14px;color:var(--muted)}
+.upd b{color:var(--ink)}
+input[type=search]{width:100%;min-height:48px;padding:0 14px;margin:12px 0;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+input[type=search]:focus{outline:none;border-color:var(--accent)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font:500 14px Jost,sans-serif;padding:6px 12px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+.salt{display:block;font-size:13px;color:var(--muted)}
+.st{font-weight:500;white-space:nowrap}
+.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:currentColor}
+.in-s{color:var(--ok)}.low-s{color:var(--low)}.out-s{color:var(--out)}
+.empty{padding:16px 8px;color:var(--muted)}
+.req{margin-top:14px;font-size:15px}
+.req a{color:var(--accent);font-weight:500}
+.hist{list-style:none;display:grid;gap:6px;font-size:15px}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hist span{color:var(--muted)}
+.qr{display:flex;gap:16px;align-items:center}
+#qr{width:120px;height:120px;background:#fff;padding:6px;flex:none}
+#qr img,#qr svg{width:100%;height:100%;display:block}
+.fine{font-size:13px;color:var(--muted);line-height:1.45}
+footer{max-width:880px;margin:0 auto;padding:0 16px 40px}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .top .call-t{display:none}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:2px 0}
+  td.form{font-size:14px;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demo">DEMO PAGE – every name, number and photo below is sample data, not a real pharmacy</div>
+
+<div class="top"><div class="in">
+  <b>Sample Hospital Pharmacy</b>
+  <div class="acts">
+    <button class="lang" id="lang" type="button" aria-label="Switch language">हिंदी</button>
+    <a class="btn ghost call-t" href="tel:+910000000000" data-i18n="call">Call</a>
+    <a class="btn" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div></div>
+
+<main>
+  <section class="hero">
+    <h1>Sample Hospital Pharmacy</h1>
+    <p data-i18n="sub">In-house pharmacy of Sample Multispeciality Hospital, Kanpur Nagar</p>
+    <div class="chips">
+      <span class="chip" data-i18n="open">Open 24 × 7</span>
+      <span class="chip" data-i18n="pay">Cash · UPI · Cards</span>
+      <span class="chip" data-i18n="nosale">Medicines are not sold online</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 data-i18n="lic">Licence details</h2>
+      <dl>
+        <dt data-i18n="firm">Firm name</dt><dd>Sample Hospital Pharmacy</dd>
+        <dt data-i18n="licno">Drug licence no.</dt><dd>Form 20: UP-KNR-XXXX-20<br>Form 21: UP-KNR-XXXX-21</dd>
+        <dt data-i18n="holder">Licence holder</dt><dd>Sample Healthcare Pvt. Ltd.</dd>
+        <dt data-i18n="prem">Licensed premises</dt><dd>Ground floor, Sample Hospital, Sample Road, Kanpur Nagar, UP 208000</dd>
+        <dt data-i18n="valid">Valid till</dt><dd>31-12-2030 (sample)</dd>
+      </dl>
+    </section>
+    <section class="card">
+      <h2 data-i18n="pharm">Appointed pharmacist</h2>
+      <div class="ph">
+        <div class="photo" role="img" aria-label="Pharmacist photo placeholder">RP</div>
+        <dl>
+          <dt data-i18n="name">Name</dt><dd>Registered Pharmacist (sample)</dd>
+          <dt data-i18n="qual">Qualification</dt><dd>D.Pharm</dd>
+          <dt data-i18n="reg">Registration</dt><dd>UPPC-XXXXX<br><span class="fine">U.P. State Pharmacy Council</span></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" id="stock">
+    <div class="stock-head">
+      <h2 data-i18n="stock" style="margin:0">Medicine stock</h2>
+      <span class="upd"><span data-i18n="upd">Last updated</span>: <b id="updated"></b> · <span data-i18n="weekly">updated every week from the billing system</span></span>
+    </div>
+    <input type="search" id="q" placeholder="Search by brand or salt name" aria-label="Search medicine">
+    <div class="filters" role="group" aria-label="Filter by availability">
+      <button type="button" data-f="all" aria-pressed="true" data-i18n="all">All</button>
+      <button type="button" data-f="in" aria-pressed="false" data-i18n="in">In stock</button>
+      <button type="button" data-f="low" aria-pressed="false" data-i18n="low">Low stock</button>
+      <button type="button" data-f="out" aria-pressed="false" data-i18n="out">Out of stock</button>
+    </div>
+    <table>
+      <thead><tr><th data-i18n="med">Medicine</th><th data-i18n="form">Strength / form</th><th data-i18n="status">Availability</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="req"><span data-i18n="notlisted">Medicine not listed?</span> <a href="https://wa.me/910000000000?text=Is%20this%20medicine%20available%3A%20" target="_blank" rel="noopener" data-i18n="ask">Ask on WhatsApp</a></p>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 data-i18n="hist">Weekly update record</h2>
+      <ul class="hist" id="hist"></ul>
+      <p class="fine" style="margin-top:10px" data-i18n="histnote">Each weekly upload is saved with its date, so the pharmacy can show what it published and when.</p>
+    </section>
+    <section class="card">
+      <h2 data-i18n="counter">At the counter</h2>
+      <div class="qr">
+        <div id="qr" aria-label="QR code for this page"></div>
+        <p class="fine" data-i18n="qrnote">This QR code and the website address are displayed at the pharmacy counter, as the order requires.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 data-i18n="about">About this page</h2>
+    <p class="fine" data-i18n="disc">Published under the UP Food Safety and Drug Administration order dated 1 October 2026 on public display of pharmacy information. This page is maintained by AutomateHQ, an independent service provider. It is not an FSDA or government portal.</p>
+  </section>
+</main>
+
+<footer><p class="fine">Page maintained by <a href="../">AutomateHQ</a> · UDYAM-UP-43-0217912</p></footer>
+
+<script>
+// Sample stock. In the product this comes from the pharmacy's weekly billing export.
+var STOCK=[
+ ["Dolo 650","Paracetamol","650 mg tablet","in"],["Augmentin 625 Duo","Amoxicillin + Clavulanic acid","625 mg tablet","in"],
+ ["Pan 40","Pantoprazole","40 mg tablet","in"],["Emeset","Ondansetron","4 mg/2 ml injection","low"],
+ ["Monocef","Ceftriaxone","1 g injection","in"],["Glycomet 500","Metformin","500 mg tablet","in"],
+ ["Lantus","Insulin glargine","100 IU/ml pen","low"],["Atorva 10","Atorvastatin","10 mg tablet","in"],
+ ["NS 500 ml","Sodium chloride 0.9%","500 ml IV","in"],["Azithral 500","Azithromycin","500 mg tablet","out"],
+ ["Okacet","Cetirizine","10 mg tablet","in"],["Voveran","Diclofenac","75 mg/3 ml injection","in"],
+ ["Telma 40","Telmisartan","40 mg tablet","in"],["Shelcal 500","Calcium + Vitamin D3","tablet","low"],
+ ["Meftal Spas","Mefenamic acid + Dicyclomine","tablet","in"],["Clexane 40","Enoxaparin","40 mg injection","out"]
+];
+var T={en:{},hi:{demo:"डेमो पेज – नीचे दिए सभी नाम, नंबर और फोटो नमूना हैं, असली फार्मेसी नहीं",call:"कॉल करें",
+ sub:"सैंपल मल्टीस्पेशलिटी हॉस्पिटल, कानपुर नगर की इन-हाउस फार्मेसी",open:"24 × 7 खुला",pay:"नकद · UPI · कार्ड",nosale:"दवाएं ऑनलाइन नहीं बेची जातीं",
+ lic:"लाइसेंस विवरण",firm:"फर्म का नाम",licno:"ड्रग लाइसेंस नं.",holder:"लाइसेंस धारक",prem:"लाइसेंस परिसर",valid:"वैधता",
+ pharm:"नियुक्त फार्मासिस्ट",name:"नाम",qual:"योग्यता",reg:"पंजीकरण",stock:"दवाओं का स्टॉक",upd:"अंतिम अपडेट",
+ weekly:"बिलिंग सिस्टम से हर सप्ताह अपडेट",search:"ब्रांड या सॉल्ट नाम से खोजें",all:"सभी",in:"उपलब्ध",low:"कम स्टॉक",out:"उपलब्ध नहीं",
+ med:"दवा",form:"मात्रा / रूप",status:"उपलब्धता",notlisted:"दवा सूची में नहीं है?",ask:"WhatsApp पर पूछें",
+ hist:"साप्ताहिक अपडेट रिकॉर्ड",histnote:"हर सप्ताह का अपलोड तारीख के साथ सुरक्षित रहता है।",counter:"काउंटर पर",
+ qrnote:"यह QR कोड और वेबसाइट पता फार्मेसी काउंटर पर लगाया गया है।",about:"इस पेज के बारे में",
+ disc:"यह पेज उत्तर प्रदेश खाद्य सुरक्षा एवं औषधि प्रशासन के 1 अक्टूबर 2026 के आदेश के अंतर्गत प्रकाशित है। इसे AutomateHQ, एक स्वतंत्र सेवा प्रदाता, संचालित करता है। यह FSDA या सरकारी पोर्टल नहीं है।",
+ items:"दवाएं"}};
+var lang="en",filter="all";
+document.querySelectorAll("[data-i18n]").forEach(function(el){T.en[el.dataset.i18n]=el.textContent});
+T.en.search=document.getElementById("q").placeholder;T.en.items="items";
+function t(k){return (T[lang][k]||T.en[k])}
+function render(){
+  var q=document.getElementById("q").value.toLowerCase().trim();
+  var rows=STOCK.filter(function(r){return (filter==="all"||r[3]===filter)&&(r[0]+" "+r[1]).toLowerCase().indexOf(q)>-1});
+  document.getElementById("rows").innerHTML=rows.length?rows.map(function(r){
+    return '<tr><td><b>'+r[0]+'</b><span class="salt">'+r[1]+'</span></td><td class="form">'+r[2]+'</td><td><span class="st '+r[3]+'-s">'+t(r[3])+'</span></td></tr>'}).join("")
+    :'<tr><td colspan="3" class="empty">—</td></tr>';
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  document.getElementById("q").placeholder=t("search");
+  document.getElementById("lang").textContent=l==="en"?"हिंदी":"English";
+  render();hist();
+}
+document.getElementById("lang").onclick=function(){setLang(lang==="en"?"hi":"en")};
+document.getElementById("q").oninput=render;
+document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){
+  filter=b.dataset.f;document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()}});
+// Last update = most recent Monday; history = previous four Mondays.
+function monday(n){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)-7*n);return d}
+function fmt(d){return d.toLocaleDateString(lang==="hi"?"hi-IN":"en-IN",{day:"2-digit",month:"short",year:"numeric"})}
+function hist(){
+  document.getElementById("updated").textContent=fmt(monday(0));
+  var counts=[16,15,15,14];
+  document.getElementById("hist").innerHTML=counts.map(function(c,i){return '<li>'+fmt(monday(i))+'<span>'+c+' '+t("items")+'</span></li>'}).join("");
+}
+// QR for this page's own address.
+try{var qr=qrcode(0,"M");qr.addData(location.href.split("#")[0]);qr.make();document.getElementById("qr").innerHTML=qr.createSvgTag({scalable:true,margin:0})}
+catch(e){document.getElementById("qr").textContent="QR"}
+setLang("en");
+</script>
+</body>
+</html>

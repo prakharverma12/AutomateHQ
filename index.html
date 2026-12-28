@@ -1,722 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutomateHQ — AI Automation Consultancy</title>
-  <meta name="description" content="AutomateHQ designs and deploys custom AI-powered automation for growing businesses — eliminating the manual work that slows your operations down.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutomateHQ · Pharmacy websites for UP FSDA</title>
+<meta name="description" content="AutomateHQ builds the public pharmacy website that the UP FSDA order of 1 October 2026 asks for: licence details, pharmacist details and a weekly stock list, live in 48 hours. Kanpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef0f3;--surface:#e2e5ea;--surface-2:#d5d9e0;--ink:#0b0c0e;--muted:#4f5662;
+  --accent:#1f2de6;--accent-ink:#fff;--accent-press:#1622b8;--paper:#f8f9fb;
+  --step-small:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
+  --step-body:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + 0.7vw,1.625rem);
+  --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --step-display:clamp(3.4rem,1rem + 9vw,10rem);
+  --gap:8px;--edge:24px;--pad:24px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
 
-  <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:0 var(--edge)}
+.tile{background:var(--surface);padding:var(--pad);position:relative;overflow:hidden;min-width:0}
+.tile.photo{padding:0;background:var(--ink)}
+.tile.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.strip{position:absolute;left:0;right:0;bottom:0;height:auto;min-height:32px;padding:6px 14px;font-size:var(--step-small);background:var(--ink);color:#fff}
+.field{background:var(--accent);color:var(--accent-ink)}
+.dark{background:var(--ink);color:#fff}
 
-  :root {
-    --bg:           #080D1A;
-    --surface:      #0F1726;
-    --surface-up:   #162035;
-    --border:       #1A2840;
-    --border-mid:   #243350;
-    --accent:       #00C8F0;
-    --accent-bg:    rgba(0, 200, 240, 0.08);
-    --accent-glow:  rgba(0, 200, 240, 0.22);
-    --text:         #DDE4F0;
-    --text-muted:   #7A8FA8;
-    --text-dim:     #3A4A5E;
-    --mono:         ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
-    --sans:         system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --r:            6px;
-    --max:          1100px;
-  }
+h1,h2,h3{font-weight:700;letter-spacing:-0.03em;line-height:.95}
+h2{font-size:var(--step-head);text-transform:uppercase;max-width:14ch}
+h3{font-size:var(--step-lead);letter-spacing:-0.01em;line-height:1.15}
+p{max-width:60ch}
+.lead{font-size:var(--step-lead);line-height:1.3;font-weight:500}
+.small{font-size:var(--step-small)}
+.muted{color:var(--muted)}
 
-  html { color-scheme: dark; scroll-behavior: smooth; }
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--accent-press)}
+.btn:active{transform:scale(.97)}
+.btn.inverse{background:#fff;color:var(--accent)}
+.btn.inverse:hover{background:var(--paper)}
+.tlink{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s}
+.tlink:hover{color:var(--accent)}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
+/* nav */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--edge)}
+.bar .mark{font-weight:700;font-size:var(--step-lead);letter-spacing:-0.03em;text-decoration:none}
+.bar nav{display:flex;gap:24px;align-items:center}
+.bar nav a:not(.btn){text-decoration:none;transition:color .15s}
+.bar nav a:not(.btn):hover{color:var(--accent)}
 
-  .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+/* hero board */
+.hero{grid-auto-rows:minmax(90px,auto)}
+.name{grid-column:1/8;grid-row:span 5;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:var(--paper)}
+.name h1{font-size:var(--step-display);text-transform:uppercase;line-height:.86}
+.name .lead{max-width:30ch;margin-top:20px}
+.name .actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.hero-photo{grid-column:8/13;grid-row:span 5;min-height:440px}
+.chat{grid-column:1/5;grid-row:span 4}
+.fig{grid-column:5/8;grid-row:span 4;display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
+.fig .num{font-size:var(--step-head);font-weight:700;letter-spacing:-0.04em;line-height:.9}
+.punch{grid-column:8/11;grid-row:span 4;min-height:300px}
+.go{grid-column:11/13;grid-row:span 4;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:background .15s}
+.go:hover{background:var(--accent-press)}
+.go .arrow{font-size:var(--step-head);font-weight:700;line-height:1;transition:transform .2s var(--ease)}
+.go:hover .arrow{transform:translate(6px,-6px)}
 
-  .eyebrow {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.9rem;
-  }
+/* chat fragment */
+.wa{background:#e6ddd4;padding:16px;display:flex;flex-direction:column;gap:8px;height:100%;font-size:var(--step-small);line-height:1.35}
+.wa .head{display:flex;justify-content:space-between;font-weight:500;color:var(--ink);font-size:var(--step-small);padding-bottom:4px}
+.wa .msg{max-width:85%;padding:8px 12px;border-radius:8px;background:#fff}
+.wa .msg.me{align-self:flex-end;background:#d7f7c2}
+.wa .t{display:block;font-size:var(--step-small);color:#4f5662;text-align:right;margin-top:2px}
+.chat{padding:0}
 
-  /* ── NAV ────────────────────────────────────── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(8, 13, 26, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    display: flex; align-items: center;
-    justify-content: space-between;
-    height: 58px;
-  }
-  .logo {
-    font-family: var(--mono);
-    font-size: 1.35rem; font-weight: 700;
-    color: var(--text); text-decoration: none;
-    letter-spacing: -0.02em;
-  }
-  .logo span { color: var(--accent); }
+/* sections */
+section{padding-top:clamp(56px,5vw,88px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding:0 var(--edge);margin-bottom:32px;flex-wrap:wrap}
+.sec-head p{max-width:46ch}
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.35em;
-    padding: 0.5em 1.15em;
-    border-radius: var(--r);
-    font-size: 0.875rem; font-weight: 600;
-    text-decoration: none; cursor: pointer;
-    border: none; font-family: var(--sans);
-    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s, color 0.15s;
-  }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .btn-primary { background: var(--accent); color: #060B16; }
-  .btn-primary:hover { background: #22DFFF; box-shadow: 0 0 22px var(--accent-glow); }
-  .btn-ghost {
-    background: transparent; color: var(--text-muted);
-    border: 1px solid var(--border-mid);
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+/* work strips */
+.work{display:grid;grid-template-columns:minmax(160px,13%) 1fr;gap:24px;padding:0 var(--edge)}
+.work .rail{position:sticky;top:24px;align-self:start}
+.work .rail h2{font-size:var(--step-lead);margin-bottom:12px}
+.project{margin-bottom:48px;transition:opacity .25s}
+.projects{min-width:0}
+.projects:hover .project:not(:hover){opacity:.55}
+.frames{display:flex;gap:var(--gap);height:220px;overflow:hidden}
+.frames>*{flex:1 1 0;min-width:0;height:100%}
+.frames img{width:100%;height:100%;object-fit:cover;flex:1.4 1 0;filter:grayscale(1) contrast(1.1)}
+.frame{background:var(--surface);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.frame.blue{background:var(--accent);color:#fff}
+.frame.ink{background:var(--ink);color:#fff}
+.frame .num{font-size:var(--step-head);font-weight:700;letter-spacing:-0.04em;line-height:.9}
+.cap{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:12px;font-size:var(--step-small)}
+.cap b{font-weight:500}
+.cap span:last-child{text-align:right}
+.project p{margin-top:8px;max-width:72ch}
 
-  /* ── HERO ───────────────────────────────────── */
-  .hero {
-    position: relative;
-    padding: 6.5rem 0 5rem;
-    overflow: hidden;
-  }
-  .hero-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image:
-      radial-gradient(ellipse 55% 60% at 72% 50%, rgba(0,200,240,0.055) 0%, transparent 70%),
-      radial-gradient(circle, rgba(0,200,240,0.065) 1px, transparent 1px);
-    background-size: auto, 34px 34px;
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 4.5rem; align-items: center;
-    position: relative; z-index: 1;
-  }
-  .hero-headline {
-    font-family: var(--mono);
-    font-size: clamp(1.9rem, 4.2vw, 3.2rem);
-    font-weight: 600; line-height: 1.14;
-    letter-spacing: -0.03em;
-    color: var(--text); text-wrap: balance;
-    margin-bottom: 1.4rem;
-  }
-  .hero-headline em { font-style: normal; color: var(--accent); }
-  .hero-sub {
-    font-size: clamp(0.98rem, 1.4vw, 1.1rem);
-    color: var(--text-muted); max-width: 50ch;
-    line-height: 1.75; margin-bottom: 2.25rem;
-  }
-  .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+/* ladder fragment */
+.ladder{display:flex;flex-direction:column;gap:4px;font-size:var(--step-small)}
+.ladder div{padding:4px 8px;background:rgba(255,255,255,.14)}
+.ladder div.on{background:#fff;color:var(--accent);font-weight:500}
 
-  /* pipeline card */
-  .pipeline-card {
-    background: var(--surface);
-    border: 1px solid var(--border-mid);
-    border-radius: 10px;
-    padding: 1.5rem;
-    position: relative; overflow: hidden;
-  }
-  .pipeline-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent 5%, var(--accent) 50%, transparent 95%);
-    opacity: 0.5;
-  }
-  .pipeline-header {
-    font-family: var(--mono); font-size: 0.68rem;
-    letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--text-dim); margin-bottom: 1.25rem;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .status-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 6px var(--accent);
-    animation: blink 2s ease-in-out infinite;
-  }
-  @keyframes blink {
-    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
-  }
+/* how */
+.how{padding:0 var(--edge)}
+.how-top{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:32px}
+.how svg{width:100%;height:auto;display:block;background:var(--paper)}
+.how-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.how-cols h3{margin-bottom:8px}
 
-  /* pipeline nodes */
-  .pipe-item {
-    display: flex; gap: 0.85rem; align-items: stretch;
-  }
-  .pipe-rail {
-    display: flex; flex-direction: column;
-    align-items: center; flex-shrink: 0; width: 14px;
-  }
-  .pipe-dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--border-mid);
-    border: 1.5px solid var(--border-mid);
-    flex-shrink: 0; margin-top: 7px;
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
-  }
-  .pipe-dot.lit {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 9px var(--accent-glow);
-  }
-  .pipe-seg {
-    flex: 1; width: 1.5px;
-    background: var(--border); position: relative; overflow: hidden;
-    margin-top: 2px;
-  }
-  .pipe-seg.flowing::after {
-    content: '';
-    position: absolute; left: 0; right: 0;
-    height: 45%; top: -45%;
-    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-    animation: seg-flow 0.55s ease forwards;
-  }
-  @keyframes seg-flow {
-    from { top: -45%; }
-    to   { top: 110%; }
-  }
-  .pipe-content {
-    flex: 1;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    background: var(--bg);
-    margin-bottom: 6px;
-    transition: border-color 0.25s, background 0.25s;
-  }
-  .pipe-item:last-child .pipe-content { margin-bottom: 0; }
-  .pipe-content.lit {
-    border-color: rgba(0,200,240,0.28);
-    background: var(--accent-bg);
-  }
-  .pipe-title {
-    font-family: var(--mono); font-size: 0.72rem;
-    color: var(--text); font-weight: 500;
-  }
-  .pipe-detail {
-    font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem;
-  }
+/* mosaic */
+.mosaic{grid-auto-rows:minmax(96px,auto)}
+.m-head{grid-column:1/7;grid-row:span 3;background:var(--paper)}
 
-  /* ── TECH STRIP ─────────────────────────────── */
-  .tech-strip {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 0.9rem 0;
-  }
-  .tech-inner {
-    display: flex; flex-wrap: wrap;
-    align-items: center; justify-content: center;
-    gap: 0.4rem 1.5rem;
-  }
-  .tech-label {
-    font-family: var(--mono); font-size: 0.68rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-dim);
-  }
-  .tech-item {
-    font-family: var(--mono); font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .tech-sep { color: var(--border-mid); }
+.m-head p{margin-top:20px}
+.m-photo{grid-column:7/13;grid-row:span 5;min-height:420px}
+.m-list{grid-column:1/4;grid-row:span 4}
+.m-list ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.m-list li{font-size:var(--step-lead);line-height:1.2;font-weight:500}
+.m-fig{grid-column:4/7;grid-row:span 2}
+.m-fig .num{font-size:var(--step-head);font-weight:700;letter-spacing:-0.04em;line-height:.9}
+.m-sent{grid-column:4/7;grid-row:span 2}
+.m-sent p{font-size:var(--step-lead);line-height:1.25;font-weight:500}
+.route{grid-column:1/13;grid-row:span 4;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.route h3{font-size:var(--step-head);text-transform:uppercase;letter-spacing:-0.03em;line-height:.95;margin-bottom:12px}
+.route form{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.route input{flex:1 1 260px;min-height:48px;padding:0 16px;font:inherit;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.route .btn{background:var(--ink)}
+.route .btn:hover{background:#2a2d33}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:var(--step-small);padding:8px 12px;background:var(--surface-2);border:0;cursor:pointer;color:var(--ink);transition:background .15s,transform .15s}
+.chips button:hover{background:#c6cbd4}
+.chips button:active{transform:scale(.96)}
+.rungs{display:flex;flex-direction:column;gap:var(--gap)}
+.rung{padding:14px 18px;background:var(--surface-2);display:grid;grid-template-columns:1fr auto;gap:4px 16px;transition:background .25s,color .25s,transform .25s var(--ease)}
+.rung b{font-weight:500}
+.rung.on{background:var(--accent);color:#fff;transform:translateX(8px)}
+.rung .why{grid-column:1/3;font-size:var(--step-small)}
+#verdict{margin-top:16px;min-height:1.5em;font-weight:500}
 
-  /* ── SECTIONS ───────────────────────────────── */
-  section { padding: 5rem 0; }
-  .section-divider { border: none; border-top: 1px solid var(--border); }
+/* about */
+.about{grid-auto-rows:minmax(96px,auto)}
+.a-text{grid-column:1/8;grid-row:span 4;background:var(--paper);display:flex;flex-direction:column;gap:20px}
 
-  /* ── PROBLEM ────────────────────────────────── */
-  .problem-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem; align-items: center;
-  }
-  .section-headline {
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-    font-weight: 600; line-height: 1.2;
-    text-wrap: balance; margin-bottom: 1.1rem;
-  }
-  .section-body {
-    font-size: 1.02rem; color: var(--text-muted);
-    line-height: 1.78; max-width: 48ch;
-  }
-  .symptom-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-  .symptom-list li {
-    display: flex; align-items: flex-start; gap: 0.7rem;
-    font-size: 0.9rem; color: var(--text-muted);
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    background: var(--surface);
-    transition: border-color 0.15s;
-  }
-  .symptom-list li:hover { border-color: var(--border-mid); }
-  .arrow { color: var(--accent); font-family: var(--mono); flex-shrink: 0; }
+.a-photo{grid-column:8/13;grid-row:span 4;min-height:380px}
+.a-photo img{mix-blend-mode:multiply}
+.tile.a-photo{background:var(--accent)}
 
-  /* ── SERVICES ───────────────────────────────── */
-  .services-header { margin-bottom: 2.5rem; }
-  .services-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px; background: var(--border);
-    border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
-  }
-  .svc-card {
-    background: var(--surface);
-    padding: 2rem 1.75rem;
-    transition: background 0.18s;
-  }
-  .svc-card:hover { background: var(--surface-up); }
-  .svc-tag {
-    display: block;
-    font-family: var(--mono); font-size: 0.67rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 1.1rem;
-  }
-  .svc-title {
-    font-size: 1.05rem; font-weight: 600;
-    margin-bottom: 0.65rem; color: var(--text);
-  }
-  .svc-body {
-    font-size: 0.875rem; color: var(--text-muted); line-height: 1.72;
-  }
-  .svc-stack { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .stag {
-    font-family: var(--mono); font-size: 0.65rem;
-    padding: 0.2em 0.55em;
-    background: var(--accent-bg);
-    color: var(--accent);
-    border-radius: 3px;
-    border: 1px solid rgba(0,200,240,0.18);
-  }
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);margin-left:calc(-1 * var(--edge));margin-right:calc(-1 * var(--edge))}
+.cta>div{min-height:380px}
+.c-l{grid-column:1/3;background:var(--ink)}
+.c-l img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.c-m{grid-column:3/11;background:var(--accent);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.c-m h2{max-width:16ch}
+.c-r{grid-column:11/13;background:var(--ink)}
 
-  /* ── PROCESS ────────────────────────────────── */
-  .process-steps {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 0; margin-top: 2.75rem;
-    position: relative;
-  }
-  .process-steps::after {
-    content: '';
-    position: absolute; top: 6px;
-    left: calc(100% / 6);
-    right: calc(100% / 6);
-    height: 1px;
-    background: linear-gradient(90deg, var(--border), var(--border-mid) 50%, var(--border));
-  }
-  .step { padding-right: 3rem; }
-  .step-marker {
-    display: flex; align-items: center; gap: 0.65rem;
-    margin-bottom: 1.1rem;
-  }
-  .step-orb {
-    width: 13px; height: 13px; border-radius: 50%;
-    background: var(--surface-up);
-    border: 2px solid var(--border-mid);
-    flex-shrink: 0; position: relative; z-index: 1;
-  }
-  .step-label {
-    font-family: var(--mono); font-size: 0.68rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent);
-  }
-  .step-title {
-    font-size: 1.02rem; font-weight: 600;
-    margin-bottom: 0.55rem; color: var(--text);
-  }
-  .step-body { font-size: 0.875rem; color: var(--text-muted); line-height: 1.72; }
+/* footer */
+footer{padding:clamp(48px,6vw,96px) var(--edge) 24px}
+.blocks{display:flex;gap:4px;align-items:flex-end;height:34svh;min-height:200px}
+.blocks span{flex:1;display:flex;align-items:center;justify-content:center;color:var(--bg);font-weight:700;font-size:clamp(2rem,1rem + 6vw,8rem);line-height:1;text-transform:uppercase}
+.blocks span:nth-child(4n+1){background:var(--ink);height:100%}
+.blocks span:nth-child(4n+2){background:var(--accent);height:78%}
+.blocks span:nth-child(4n+3){background:#3a3f48;height:90%}
+.blocks span:nth-child(4n+4){background:var(--accent);height:66%}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:56px}
+.foot .links{grid-column:1/7;display:flex;flex-wrap:wrap;gap:12px 32px}
+.foot .links a{text-decoration:none}
+.foot .links a:hover{color:var(--accent)}
+.foot .contact{grid-column:7/13}
+.credits{grid-column:1/13;font-size:var(--step-small);max-width:none;color:var(--muted)}
+.credits a{color:var(--ink)}
+.last{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:16px;flex-wrap:wrap}
 
-  /* ── WHY ────────────────────────────────────── */
-  .why-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem; margin-top: 2.75rem;
-  }
-  .why-item {
-    border-top: 2px solid var(--border); padding-top: 1.4rem;
-    transition: border-top-color 0.2s;
-  }
-  .why-item:hover { border-top-color: var(--accent); }
-  .why-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.5rem; }
-  .why-body { font-size: 0.875rem; color: var(--text-muted); line-height: 1.72; }
+/* motion */
+.js .rise{opacity:0}
+.js .rise.in{animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.js .shutter{animation:shut 1.1s var(--ease) .15s both}
+@keyframes shut{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.drift img{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-2%)}}
+@media (prefers-reduced-motion:reduce){
+  .js .rise,.js .rise.in{opacity:1;transform:none;animation:none}
+  .js .shutter{animation:none}
+  .drift img{animation:none}
+  .rung.on{transform:none}
+}
 
-  /* ── CTA ────────────────────────────────────── */
-  .cta-section {
-    background: var(--surface);
-    text-align: center;
-  }
-  .cta-headline {
-    font-family: var(--mono);
-    font-size: clamp(1.35rem, 2.8vw, 1.95rem);
-    font-weight: 600; line-height: 1.2;
-    text-wrap: balance; margin-bottom: 0.7rem;
-  }
-  .cta-sub { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 2rem; }
-  .cta-note {
-    margin-top: 0.9rem;
-    font-family: var(--mono); font-size: 0.72rem;
-    color: var(--text-dim);
-  }
+/* tablet */
+@media (max-width:1000px){
+  .fig{padding-top:56px}
+  .name{order:1}.fig{order:2}.hero-photo{order:3}.chat{order:4}.punch{order:5}.go{order:6}
+  .work{grid-template-columns:1fr}
+  .work .rail{position:static}
+  .frames{height:180px}
+  .name{grid-column:1/13;grid-row:auto}
+  .hero-photo{grid-column:1/13;min-height:340px;grid-row:auto}
+  .chat{grid-column:1/7;grid-row:auto}
+  .fig{grid-column:7/13;grid-row:auto}
+  .punch{grid-column:1/7;grid-row:auto}
+  .go{grid-column:7/13;grid-row:auto;min-height:220px}
+  .m-head,.m-photo{grid-column:1/13;grid-row:auto}
+  .m-photo{min-height:320px}
+  .m-list{grid-column:1/7;grid-row:auto}
+  .m-fig,.m-sent{grid-column:7/13;grid-row:auto}
+  .route{grid-template-columns:1fr;grid-row:auto}
+  .a-text,.a-photo{grid-column:1/13;grid-row:auto}
+  .how-top{grid-template-columns:1fr}
+}
+/* phone */
+@media (max-width:640px){
+  :root{--pad:18px;--edge:16px}
+  .bar nav a:not(.btn){display:none}
+  .name h1{font-size:15vw}
+  .chat,.fig,.punch,.go,.m-list,.m-fig,.m-sent{grid-column:1/13}
+  .chat{min-height:300px}
+  .work{grid-template-columns:1fr}
+  .work .rail{position:static}
+  .frames{height:auto;display:grid;grid-template-columns:1fr 1fr;row-gap:32px}
+  .frames img{display:none}
+  .frames>.frame:nth-of-type(4){display:none}
+  .frame{width:auto;min-height:140px}
+  .frame .num{font-size:2.4rem}
+  .cap{grid-template-columns:1fr auto}
+  .cap b:nth-child(2){display:none}
+  .how-cols{grid-template-columns:1fr}
+  .cta{margin:0}
+  .c-m{grid-column:1/13;padding:28px;min-height:auto}
+  .cta>div.c-m{min-height:300px}
+  .c-l,.c-r{grid-column:span 6;min-height:120px}
+  .cta>div.c-l,.cta>div.c-r{min-height:120px}
+  .foot .links,.foot .contact{grid-column:1/13}
+  .blocks{height:22svh;min-height:130px}
+  .blocks span{font-size:9vw}
+}
 
-  /* ── FOOTER ─────────────────────────────────── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.75rem 0;
-  }
-  .footer-inner {
-    display: flex; align-items: center;
-    justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  }
-  .footer-logo {
-    font-family: var(--mono); font-size: 0.875rem;
-    color: var(--text-muted); text-decoration: none;
-  }
-  .footer-logo span { color: var(--accent); }
-  .footer-links { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-  .footer-link {
-    font-family: var(--mono); font-size: 0.75rem;
-    color: var(--text-dim); text-decoration: none;
-    transition: color 0.15s;
-  }
-  .footer-link:hover { color: var(--accent); }
-
-  /* ── RESPONSIVE ─────────────────────────────── */
-  @media (max-width: 920px) {
-    .hero-inner        { grid-template-columns: 1fr; gap: 3rem; }
-    .pipeline-card     { max-width: 420px; }
-    .problem-grid      { grid-template-columns: 1fr; gap: 2.5rem; }
-    .services-grid     { grid-template-columns: 1fr; }
-    .process-steps     { grid-template-columns: 1fr; gap: 2rem; }
-    .process-steps::after { display: none; }
-    .step              { padding-right: 0; }
-    .why-grid          { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 560px) {
-    .hero              { padding: 4rem 0 3rem; }
-    section            { padding: 3.5rem 0; }
-    .why-grid          { grid-template-columns: 1fr; }
-    .hero-actions      { flex-direction: column; align-items: flex-start; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      transition-duration: 0.001ms !important;
-    }
-  }
-  </style>
+/* checklist */
+.rung{cursor:pointer;text-align:left;font:inherit;color:inherit;border:0;width:100%}
+.rung .tick{font-weight:700}
+.hi{font-size:var(--step-body);margin-top:10px;font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);padding:0 var(--edge)}
+.plan{background:var(--surface);padding:var(--pad);display:flex;flex-direction:column;gap:12px}
+.plan.field{background:var(--accent);color:#fff}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:var(--step-small)}
+.note{padding:0 var(--edge);margin-top:16px;font-size:var(--step-small);color:var(--muted)}
+@media (max-width:800px){.plans{grid-template-columns:1fr}}
+</style>
 </head>
-<body>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');document.documentElement.classList.add('js')</script>
 
-<!-- NAV -->
-<nav>
-  <div class="container nav-inner">
-    <a href="#" class="logo">Automate<span>HQ</span></a>
-  </div>
-</nav>
+<header class="bar">
+  <a href="#" class="mark">AutomateHQ</a>
+  <nav aria-label="Main">
+    <a href="#rule">The FSDA rule</a>
+    <a href="#check">Check your pharmacy</a>
+    <a href="demo/">Sample page</a>
+    <a class="btn" href="#contact">Get your page</a>
+  </nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-grid"></div>
-  <div class="container hero-inner">
-
+<main>
+<!-- HERO BOARD -->
+<div class="board hero">
+  <div class="tile name rise">
     <div>
-      <span class="eyebrow">AI Automation Consultancy</span>
-      <h1 class="hero-headline">
-        We build the systems<br>your team <em>runs on.</em>
-      </h1>
-      <p class="hero-sub">
-        AutomateHQ designs and deploys custom AI-powered automation for growing businesses — eliminating the manual work that slows your operations down.
-      </p>
-      <div class="hero-actions">
-        <a href="https://mail.google.com/mail/?view=cm&to=prakharvermakv@gmail.com&su=Discovery%20Call%20Request%20%E2%80%94%20AutomateHQ&body=Hi%20Prakhar%2C%0A%0AI%20came%20across%20AutomateHQ%20and%20I%27m%20interested%20in%20learning%20more%20about%20how%20you%20can%20help%20automate%20our%20workflows.%0A%0AHere%27s%20a%20bit%20about%20what%20we%27re%20looking%20to%20automate%3A%0A%5BDescribe%20your%20use%20case%20here%5D%0A%0ALooking%20forward%20to%20connecting%21" class="btn btn-primary" target="_blank" rel="noopener">Get in Touch →</a>
-<a href="#process" class="btn btn-ghost">See how it works</a>
-      </div>
+      <h1>Automate HQ</h1>
+      <p class="lead">Your pharmacy's FSDA website, live in 48 hours. Licence, pharmacist and weekly stock, kept up to date for you.</p>
+      <p class="hi">फार्मेसी की FSDA वेबसाइट, 48 घंटे में तैयार। साप्ताहिक स्टॉक अपडेट हमारी ज़िम्मेदारी।</p>
     </div>
-
-    <div class="pipeline-card">
-      <div class="pipeline-header">
-        <div class="status-dot"></div>
-        Live automation pipeline
-      </div>
-      <div id="pipeline-nodes"></div>
+    <div class="actions">
+      <a class="btn" href="#contact">Get a free compliance check</a>
+      <a class="tlink" href="demo/">See a sample pharmacy page</a>
     </div>
-
   </div>
-</section>
-
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <div class="container tech-inner">
-    <span class="tech-label">Stack:</span>
-    <span class="tech-item">Python</span><span class="tech-sep">·</span>
-    <span class="tech-item">FastAPI</span><span class="tech-sep">·</span>
-    <span class="tech-item">n8n</span><span class="tech-sep">·</span>
-    <span class="tech-item">OpenAI</span><span class="tech-sep">·</span>
-    <span class="tech-item">REST APIs</span><span class="tech-sep">·</span>
-    <span class="tech-item">Cloud Functions</span><span class="tech-sep">·</span>
-    <span class="tech-item">PostgreSQL</span>
+  <div class="tile photo hero-photo shutter drift">
+    <img src="assets/wisconsin-bell-telephone-company-switchboard.jpg" alt="A switchboard operator at Wisconsin Bell Telephone Company in 1930, doing by hand what software does now" width="1920" height="1118">
+    <div class="strip">Records kept by hand. The inspector now wants them online.</div>
   </div>
+  <div class="tile chat rise">
+    <div class="wa" data-ui>
+      <div class="head"><span>AutomateHQ</span><span>WhatsApp</span></div>
+      <div class="msg">Good morning. This week's stock list is ready from your billing export. Publish it?<span class="t">09:02</span></div>
+      <div class="msg me">Yes<span class="t">09:05</span></div>
+      <div class="msg">Done. Your page shows stock as of today, and the counter QR opens it.<span class="t">09:05</span></div>
+    </div>
+  </div>
+  <div class="tile fig rise">
+    <div class="num">9</div>
+    <p>hospital pharmacy licences suspended in Lucknow in one drive, 23 November to 4 December 2026, for not following the website order.</p>
+  </div>
+  <div class="tile photo punch">
+    <img src="assets/a-woman-with-a-hollerith-pantograph-punch.jpg" alt="A clerk punching data onto cards with a Hollerith pantograph punch, around 1940" width="1920" height="1513" loading="lazy">
+    <div class="strip">Typing the stock list every week is the step that gets missed.</div>
+  </div>
+  <a class="tile field go rise" href="#check">
+    <span class="lead">Tick six boxes and see if your pharmacy is ready</span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
 </div>
 
-<hr class="section-divider">
-
-<!-- PROBLEM -->
-<section id="about">
-  <div class="container problem-grid">
-    <div>
-      <span class="eyebrow">The problem</span>
-      <h2 class="section-headline">Your team shouldn't be the integration layer.</h2>
-      <p class="section-body">
-        When data lives in five tools, no two systems talk, and every report is assembled by hand — your team becomes the glue. We replace that with purpose-built automation that runs without supervision.
-      </p>
+<!-- THE RULE -->
+<section id="rule">
+  <div class="work">
+    <div class="rail">
+      <h2>The FSDA rule</h2>
+      <p class="small muted">UP Food Safety and Drug Administration order dated 1 October 2026. In force from 1 November 2026. Applies to retail and hospital pharmacies in Uttar Pradesh.</p>
     </div>
-    <ul class="symptom-list">
-      <li><span class="arrow">→</span> Data copied between tools by hand every day</li>
-      <li><span class="arrow">→</span> Reports assembled from three different exports</li>
-      <li><span class="arrow">→</span> Follow-ups that should trigger automatically, but don't</li>
-      <li><span class="arrow">→</span> Your CRM, billing, and ops tools never speaking to each other</li>
-      <li><span class="arrow">→</span> Hiring another coordinator instead of fixing the root cause</li>
-    </ul>
+    <div class="projects">
+      <article class="project rise">
+        <div class="frames">
+          <div class="frame blue"><span class="num">1</span><span class="small">Pharmacy or firm name</span></div>
+          <div class="frame"><span class="num">2</span><span class="small">Drug licence number</span></div>
+          <div class="frame ink"><span class="num">3</span><span class="small">Licence holder and licensed premises address</span></div>
+          <img src="assets/telephone-operators-at-weiss-collection.jpg" alt="Operators at a switchboard in Anamosa, Iowa, in 1915" width="1552" height="1000" loading="lazy">
+        </div>
+        <div class="cap"><b>Licence details</b><b>On a public website</b><span>Required</span></div>
+        <p>The page must be public, so a patient or an inspector can open it without a login.</p>
+      </article>
+      <article class="project rise">
+        <div class="frames">
+          <div class="frame ink"><span class="num">4</span><span class="small">Appointed pharmacist: name, registration number, photo</span></div>
+          <div class="frame blue"><span class="num">5</span><span class="small">Medicine stock, updated every week</span></div>
+          <div class="frame"><span class="num">6</span><span class="small">Website address and QR code shown at the counter</span></div>
+          <img src="assets/central-telegraph-office-red-cross-place-kolkata.jpg" alt="The Central Telegraph Office, Kolkata" width="1920" height="2560" loading="lazy">
+        </div>
+        <div class="cap"><b>Pharmacist, stock and counter</b><b>Kept current</b><span>Every week</span></div>
+        <p>A one-time website is not enough. A stock list that stops updating makes the page non-compliant again.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<hr class="section-divider">
+<!-- HOW -->
+<section id="how">
+  <div class="how">
+    <div class="how-top rise">
+      <h2>How it works</h2>
+      <p>You send your documents on WhatsApp. We do the rest, and we keep doing it every week.</p>
+    </div>
+    <svg id="flow" viewBox="0 0 1200 270" role="img" aria-label="Scattered squares on the left are pulled into a tight ribbon in the middle and leave as neat blue rows on the right"></svg>
+    <div class="how-cols">
+      <div class="rise"><h3>Check</h3><p>A free visit or call. We compare your pharmacy against the six requirements and show you the gaps.</p></div>
+      <div class="rise"><h3>Build</h3><p>Your page goes live within 48 hours, with a printed QR code for the counter.</p></div>
+      <div class="rise"><h3>Keep</h3><p>Every week your stock list updates from your billing software export. You approve it on WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
 
-<!-- SERVICES -->
+<!-- SELF-CHECK -->
 <section id="services">
-  <div class="container">
-    <div class="services-header">
-      <span class="eyebrow">What we build</span>
-      <h2 class="section-headline">Custom automation, end to end.</h2>
+  <div class="board mosaic">
+    <div class="tile m-head rise">
+      <h2>Built for UP pharmacies</h2>
+      <p>Hospital pharmacies, nursing homes and medical stores in Kanpur and nearby districts.</p>
     </div>
-    <div class="services-grid">
-      <div class="svc-card">
-        <span class="svc-tag">01 / Backend Automation</span>
-        <h3 class="svc-title">Data pipelines & API integration</h3>
-        <p class="svc-body">Custom Python and FastAPI services that connect your tools, transform data, and execute business logic on a schedule or trigger. Built for reliability, not demos.</p>
-        <div class="svc-stack">
-          <span class="stag">Python</span>
-          <span class="stag">FastAPI</span>
-          <span class="stag">PostgreSQL</span>
-          <span class="stag">REST APIs</span>
-        </div>
-      </div>
-      <div class="svc-card">
-        <span class="svc-tag">02 / Workflow Orchestration</span>
-        <h3 class="svc-title">Multi-step process automation</h3>
-        <p class="svc-body">End-to-end process automation using n8n and cloud functions. Pipelines that handle exceptions, retry on failure, and alert the right people when attention is needed.</p>
-        <div class="svc-stack">
-          <span class="stag">n8n</span>
-          <span class="stag">Cloud Functions</span>
-          <span class="stag">Webhooks</span>
-          <span class="stag">Cron</span>
-        </div>
-      </div>
-      <div class="svc-card">
-        <span class="svc-tag">03 / AI Integration</span>
-        <h3 class="svc-title">LLM-powered operational layers</h3>
-        <p class="svc-body">AI workflows for document processing, intelligent routing, and content generation — embedded directly into your existing stack. Not a chatbot. An operational layer.</p>
-        <div class="svc-stack">
-          <span class="stag">OpenAI</span>
-          <span class="stag">LangChain</span>
-          <span class="stag">Vector DBs</span>
-          <span class="stag">RAG</span>
-        </div>
-      </div>
+    <div class="tile photo m-photo">
+      <img src="assets/central-telegraph-office-red-cross-place-kolkata.jpg" alt="The Central Telegraph Office building on Red Cross Place, Kolkata" width="1920" height="2560" loading="lazy" style="object-position:center 30%">
+      <div class="strip">Public records, kept public.</div>
     </div>
-  </div>
-</section>
-
-<hr class="section-divider">
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="container">
-    <span class="eyebrow">How it works</span>
-    <h2 class="section-headline">Results before retainers.</h2>
-    <div class="process-steps">
-      <div class="step">
-        <div class="step-marker">
-          <div class="step-orb"></div>
-          <span class="step-label">Discovery Call</span>
-        </div>
-        <h3 class="step-title">Map the bottleneck</h3>
-        <p class="step-body">30 minutes to identify one high-friction process in your business. No pitch deck. We leave with enough to scope a solution.</p>
+    <div class="tile m-list rise">
+      <h3>What you get</h3>
+      <ul>
+        <li>A public page with all six details</li>
+        <li>Weekly stock updates from your billing export</li>
+        <li>A printed counter QR code</li>
+        <li>Changes made on WhatsApp</li>
+      </ul>
+    </div>
+    <div class="tile field m-fig rise">
+      <div class="num">48h</div>
+      <p class="small" style="margin-top:10px">from your documents to a live page</p>
+    </div>
+    <div class="tile m-sent rise">
+      <p>You own your data. If you leave, we hand it over and keep the page live for 30 days.</p>
+    </div>
+    <div class="tile route" id="check">
+      <div class="rise">
+        <h3>Check your pharmacy</h3>
+        <p>Tap each item your pharmacy already shows on a public website today.</p>
+        <p id="verdict" aria-live="polite">0 of 6 done.</p>
+        <div style="margin-top:20px"><a class="btn" href="#contact">Fix the gaps for me</a></div>
       </div>
-      <div class="step">
-        <div class="step-marker">
-          <div class="step-orb"></div>
-          <span class="step-label">Proof of Concept</span>
-        </div>
-        <h3 class="step-title">See it working first</h3>
-        <p class="step-body">Before any retainer, we deliver a working prototype of the automation. You evaluate results, not promises.</p>
-      </div>
-      <div class="step">
-        <div class="step-marker">
-          <div class="step-orb"></div>
-          <span class="step-label">Deploy & Own</span>
-        </div>
-        <h3 class="step-title">Production-grade handoff</h3>
-        <p class="step-body">Clean code, full documentation, deployed to your infrastructure. No vendor lock-in, no ongoing dependency unless you want it.</p>
+      <div class="rungs" aria-label="FSDA requirements checklist">
+        <button type="button" class="rung" aria-pressed="false"><b>Pharmacy name and drug licence number</b><span class="tick small">○</span></button>
+        <button type="button" class="rung" aria-pressed="false"><b>Licence holder and premises address</b><span class="tick small">○</span></button>
+        <button type="button" class="rung" aria-pressed="false"><b>Pharmacist name and registration number</b><span class="tick small">○</span></button>
+        <button type="button" class="rung" aria-pressed="false"><b>Pharmacist photo</b><span class="tick small">○</span></button>
+        <button type="button" class="rung" aria-pressed="false"><b>Stock list updated this week</b><span class="tick small">○</span></button>
+        <button type="button" class="rung" aria-pressed="false"><b>Website address and QR at the counter</b><span class="tick small">○</span></button>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
+<!-- PLANS -->
+<section id="plans">
+  <div class="sec-head rise">
+    <h2>Plans</h2>
+    <p>One setup fee, then a small monthly fee for the weekly stock updates. Ask for the current price on WhatsApp or email.</p>
+  </div>
+  <div class="plans">
+    <div class="plan rise">
+      <h3>Basic</h3>
+      <p class="small">Your page at <b>yourpharmacy.automatehq.co.in</b></p>
+      <ul><li>All six details</li><li>Weekly stock update</li><li>Counter QR code</li></ul>
+    </div>
+    <div class="plan field rise">
+      <h3>Own domain</h3>
+      <p class="small">Your page at <b>yourpharmacy.in</b>, registered in your name</p>
+      <ul><li>Everything in Basic</li><li>Domain bought and renewed for you</li><li>Best for hospital pharmacies</li></ul>
+    </div>
+    <div class="plan rise">
+      <h3>Hospital group</h3>
+      <p class="small">Several pharmacies or branches under one owner</p>
+      <ul><li>One page per licence</li><li>One monthly bill</li><li>Priority changes</li></ul>
+    </div>
+  </div>
+  <p class="note">AutomateHQ is a private service provider. We are not part of, or approved by, the FSDA or any government body. Read the official order for the exact requirements in your district.</p>
+</section>
 
-<!-- WHY -->
-<section id="why">
-  <div class="container">
-    <span class="eyebrow">Why AutomateHQ</span>
-    <h2 class="section-headline">Built differently from the start.</h2>
-    <div class="why-grid">
-      <div class="why-item">
-        <h3 class="why-title">Outcome-defined, not hour-billed</h3>
-        <p class="why-body">Every engagement is scoped to a clear deliverable. You know exactly what you're getting before anything is signed.</p>
-      </div>
-      <div class="why-item">
-        <h3 class="why-title">Senior engineering throughout</h3>
-        <p class="why-body">One architect from brief to handoff. No junior devs, no account managers in the middle, no context lost between handoffs.</p>
-      </div>
-      <div class="why-item">
-        <h3 class="why-title">International time coverage</h3>
-        <p class="why-body">US, EU, and AU clients. Async-first by design, responsive when it matters. Your timezone is never the blocker.</p>
-      </div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="board about">
+    <div class="tile a-text rise">
+      <h2>Who builds it</h2>
+      <p class="lead">Prakhar Verma, from Kanpur. One engineer from first visit to weekly updates.</p>
+      <p>Studying at IIT Kharagpur. Builds WhatsApp health automation used by patient programmes, so medicine data and privacy are familiar ground.</p>
+      <p>Registered MSME: UDYAM-UP-43-0217912.</p>
+      <p><a class="tlink" href="https://www.linkedin.com/in/prakhar-verma-iitkgp" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a class="tlink" href="https://github.com/prakharverma12" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <div class="tile photo a-photo">
+      <img src="assets/telephone-operators-at-weiss-collection.jpg" alt="Telephone operators at a switchboard in Anamosa, Iowa, in 1915" width="1552" height="1000" loading="lazy">
+      <div class="strip">Paperwork by hand, before software.</div>
     </div>
   </div>
 </section>
-
-<hr class="section-divider">
 
 <!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <h2 class="cta-headline">Ready to stop doing manually<br>what a system should do?</h2>
-    <p class="cta-sub">Book a free 30-minute discovery call. No commitment, no pitch deck.</p>
-    <a href="https://mail.google.com/mail/?view=cm&to=prakharvermakv@gmail.com&su=Discovery%20Call%20Request%20%E2%80%94%20AutomateHQ&body=Hi%20Prakhar%2C%0A%0AI%20came%20across%20AutomateHQ%20and%20I%27m%20interested%20in%20learning%20more%20about%20how%20you%20can%20help%20automate%20our%20workflows.%0A%0AHere%27s%20a%20bit%20about%20what%20we%27re%20looking%20to%20automate%3A%0A%5BDescribe%20your%20use%20case%20here%5D%0A%0ALooking%20forward%20to%20connecting%21" class="btn btn-primary" style="font-size: 1rem; padding: 0.7em 1.6em;" target="_blank" rel="noopener">
-      Get in Touch →
-    </a>
-    <p class="cta-note">prakharvermakv@gmail.com · Typically responds within 24 hours</p>
+<section id="contact" style="padding-left:var(--edge);padding-right:var(--edge)">
+  <div class="cta">
+    <div class="c-l"><img src="assets/wisconsin-bell-telephone-company-switchboard.jpg" alt="" width="1920" height="1118" loading="lazy" style="object-position:30% center"></div>
+    <div class="c-m rise">
+      <h2>Be ready before the inspector visits</h2>
+      <p>Send your pharmacy name and district. We reply within 24 hours with a free check of what is missing.</p>
+      <div><a class="btn inverse" href="https://mail.google.com/mail/?view=cm&to=prakharvermakv@gmail.com&su=Pharmacy%20compliance%20check%20%C2%B7%20AutomateHQ&body=Hi%20Prakhar%2C%0A%0APharmacy%20name%3A%0ADistrict%3A%0AHospital%20or%20retail%3A%0ABilling%20software%3A%0APhone%3A%0A" target="_blank" rel="noopener">Ask for a free check</a></div>
+    </div>
+    <div class="c-r"></div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
 <footer>
-  <div class="container footer-inner">
-    <a href="#" class="footer-logo">Automate<span>HQ</span></a>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="#services" class="footer-link">Services</a>
-      <a href="#process" class="footer-link">Process</a>
-      <a href="#why" class="footer-link">Why us</a>
-      <a href="mailto:prakharvermakv@gmail.com" class="footer-link">prakharvermakv@gmail.com</a>
-    </nav>
+  <div class="blocks" role="img" aria-label="AutomateHQ">
+    <span>A</span><span>U</span><span>T</span><span>O</span><span>M</span><span>A</span><span>T</span><span>E</span><span>H</span><span>Q</span>
   </div>
+  <div class="foot">
+    <nav class="links" aria-label="Footer">
+      <a href="#rule">The FSDA rule</a><a href="#how">How it works</a><a href="#check">Check your pharmacy</a><a href="demo/">Sample page</a><a href="#plans">Plans</a>
+    </nav>
+    <div class="contact"><a class="tlink" href="mailto:prakharvermakv@gmail.com">prakharvermakv@gmail.com</a><br><span class="muted">Kanpur, Uttar Pradesh · UDYAM-UP-43-0217912</span></div>
+    <p class="credits">Pictures: <a href="https://commons.wikimedia.org/wiki/File:Wisconsin_Bell_Telephone_Company_Switchboard.jpg">“Wisconsin Bell Telephone Company Switchboard”</a> by Gary Langebartels / FortepanIowa, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Telephone_operators_at_Weiss_Collection.jpg">“Telephone operators at Weiss Collection”</a>, donated by Anamosa Library and Learning Center, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Card_puncher_-_NARA_-_513295.jpg">“A woman with a Hollerith pantograph punch”</a>, US National Archives, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/wiki/File:Central_Telegraph_Office_-_Red_Cross_Place_-_Kolkata_2011-12-18_0166.JPG">“Central Telegraph Office, Red Cross Place, Kolkata”</a> by Biswarup Ganguly, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. All via Wikimedia Commons.</p>
+  </div>
+  <div class="last"><span class="small">© 2026 AutomateHQ</span><a class="btn" href="#contact">Get your page</a></div>
 </footer>
 
 <script>
-(function () {
-  const NODES = [
-    { title: 'Trigger: New CRM entry',    detail: 'Webhook · HubSpot' },
-    { title: 'Parse & validate contact',  detail: 'Python · Pydantic' },
-    { title: 'Enrich via Apollo API',     detail: 'REST · rate-limited' },
-    { title: 'Score & segment lead',      detail: 'FastAPI · rule engine' },
-    { title: 'Dispatch: Slack + CRM',     detail: 'n8n · multi-channel' },
-  ];
-
-  const container = document.getElementById('pipeline-nodes');
-
-  NODES.forEach(function(n, i) {
-    var item = document.createElement('div');
-    item.className = 'pipe-item';
-
-    var rail = document.createElement('div');
-    rail.className = 'pipe-rail';
-
-    var dot = document.createElement('div');
-    dot.className = 'pipe-dot';
-    dot.id = 'pd-' + i;
-    rail.appendChild(dot);
-
-    if (i < NODES.length - 1) {
-      var seg = document.createElement('div');
-      seg.className = 'pipe-seg';
-      seg.id = 'ps-' + i;
-      rail.appendChild(seg);
-    }
-
-    var content = document.createElement('div');
-    content.className = 'pipe-content';
-    content.id = 'pc-' + i;
-
-    var title = document.createElement('div');
-    title.className = 'pipe-title';
-    title.textContent = n.title;
-
-    var detail = document.createElement('div');
-    detail.className = 'pipe-detail';
-    detail.textContent = n.detail;
-
-    content.appendChild(title);
-    content.appendChild(detail);
-    item.appendChild(rail);
-    item.appendChild(content);
-    container.appendChild(item);
-  });
-
-  var step = 0;
-
-  function activateStep() {
-    var dot     = document.getElementById('pd-' + step);
-    var content = document.getElementById('pc-' + step);
-    if (dot)     dot.classList.add('lit');
-    if (content) content.classList.add('lit');
-
-    if (step > 0) {
-      var seg = document.getElementById('ps-' + (step - 1));
-      if (seg) {
-        seg.classList.remove('flowing');
-        void seg.offsetWidth;
-        seg.classList.add('flowing');
-      }
-    }
-
-    step++;
-    if (step < NODES.length) {
-      setTimeout(activateStep, 680);
-    } else {
-      setTimeout(resetAll, 2200);
-    }
+(function(){
+  // Flow diagram: scatter -> ribbon -> rows
+  var svg=document.getElementById('flow'),ns='http://www.w3.org/2000/svg',s=12,n=144,seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var i=0;i<n;i++){
+    var r=document.createElementNS(ns,'rect'),x,y,fill;
+    if(i<54){x=20+rnd()*340;y=20+rnd()*230;fill=rnd()>.5?'#c6cbd4':'#a9b0bb'}
+    else if(i<90){var k=i-54;x=420+(k%12)*30;y=113+Math.floor(k/12)*16;fill='#5d6470'}
+    else{var k2=i-90;x=820+(k2%9)*40;y=34+Math.floor(k2/9)*36;fill='#1f2de6'}
+    r.setAttribute('x',x.toFixed(1));r.setAttribute('y',y.toFixed(1));r.setAttribute('width',s);r.setAttribute('height',s);r.setAttribute('fill',fill);
+    svg.appendChild(r);
   }
-
-  function resetAll() {
-    NODES.forEach(function(_, i) {
-      var d = document.getElementById('pd-' + i);
-      var c = document.getElementById('pc-' + i);
-      var s = document.getElementById('ps-' + i);
-      if (d) d.classList.remove('lit');
-      if (c) c.classList.remove('lit');
-      if (s) s.classList.remove('flowing');
-    });
-    step = 0;
-    setTimeout(activateStep, 600);
+  // Self-check
+  var rungs=[].slice.call(document.querySelectorAll('.rung')),v=document.getElementById('verdict');
+  function update(){
+    var done=rungs.filter(function(el){return el.classList.contains('on')}).length,left=6-done;
+    v.textContent=done+' of 6 done. '+(left===0?'Your pharmacy looks ready. Keep the stock list current every week.':left+' gap'+(left>1?'s':'')+' left. A pharmacy with gaps risks licence action.');
   }
-
-  activateStep();
+  rungs.forEach(function(el){el.addEventListener('click',function(){
+    var on=el.classList.toggle('on');el.setAttribute('aria-pressed',on);el.querySelector('.tick').textContent=on?'✓':'○';update();
+  })});
+  // Entrances + shutter
+  var els=[].slice.call(document.querySelectorAll('.rise'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var sib=[].slice.call(e.target.parentNode.querySelectorAll(':scope > .rise'));var d=Math.max(0,sib.indexOf(e.target))*80;e.target.style.animationDelay=d+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
 })();
 </script>
-
 </body>
+
 </html>
