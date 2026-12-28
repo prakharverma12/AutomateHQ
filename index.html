@@ -165,6 +165,23 @@ details[open] summary::after{transform:rotate(45deg)}
 .theme-t:hover{background:var(--surface)}
 @media (max-width:480px){.hero{padding:48px 0 40px}section{padding:56px 0}.cta{padding:40px 24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Fluid layout: sizes follow the screen (vw / vh ratios), with clamps as safety limits */
+:root{--gutter:clamp(16px,4.5vw,96px);--maxw:2200px;--space:clamp(56px,9vh,140px)}
+body{font-size:clamp(16px,.3vw + 12.5px,20px)}
+.wrap{max-width:none;width:min(100%,var(--maxw));padding:0 var(--gutter)}
+h1{font-size:clamp(40px,5.4vw,112px)}
+h2{font-size:clamp(30px,3.4vw,64px)}
+h3{font-size:clamp(18px,1.15vw,24px)}
+.hero p.lead{font-size:clamp(18px,1.35vw,28px);max-width:36ch}
+.bar nav{gap:clamp(18px,2vw,40px);font-size:clamp(14px,.8vw,17px)}
+section{padding:var(--space) 0}
+.req,.steps,.plans{gap:clamp(12px,1.2vw,24px)}
+.req>div,.steps>div,.plan{padding:clamp(20px,1.8vw,36px)}
+.phone{width:clamp(240px,19vw,380px);height:auto;aspect-ratio:1/2}
+@media (min-width:881px){
+  .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,120px);min-height:min(calc(100svh - 52px),62vw);padding:var(--space) 0}
+}
 </style>
 </head>
 <body>
@@ -334,6 +351,12 @@ function cur(){return r.getAttribute("data-theme")||(matchMedia("(prefers-color-
 function paint(){var d=cur()==="dark";b.textContent=d?"☀":"☾";b.setAttribute("aria-pressed",String(!d))}
 b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()});
 paint()})();
+</script>
+<script>
+// Fit the 390px-wide demo inside the phone frame, whatever size the frame is.
+(function(){var p=document.querySelector(".phone"),f=p&&p.querySelector("iframe");if(!f)return;
+function fit(){f.style.transform="scale("+(p.clientWidth/390)+")"}
+fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(p);else addEventListener("resize",fit)})();
 </script>
 </body>
 </html>
