@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#eef0f3;--card:#f8f9fb;--surface:#e2e5ea;--ink:#0b0c0e;--muted:#4f5662;--line:#d5d9e0;
@@ -78,6 +79,8 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px}
   td{border:0;padding:2px 0}
   td.form{font-size:14px;color:var(--muted)}
 }
+.theme-t{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;flex:none}
+.theme-t:hover{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -88,6 +91,7 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px}
   <div class="acts">
     <a class="btn ghost call-t" href="tel:+910000000000" data-i18n="call">Call</a>
     <a class="btn" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="theme-t" aria-label="Switch light or dark mode" title="Light / dark mode"></button>
   </div>
 </div></div>
 
@@ -224,6 +228,13 @@ function hist(){
 try{var qr=qrcode(0,"M");qr.addData(location.href.split("#")[0]);qr.make();document.getElementById("qr").innerHTML=qr.createSvgTag({scalable:true,margin:0})}
 catch(e){document.getElementById("qr").textContent="QR"}
 setLang("en");
+</script>
+<script>
+(function(){var r=document.documentElement,b=document.querySelector(".theme-t");
+function cur(){return r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function paint(){var d=cur()==="dark";b.textContent=d?"☀":"☾";b.setAttribute("aria-pressed",String(!d))}
+b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()});
+paint()})();
 </script>
 </body>
 </html>
