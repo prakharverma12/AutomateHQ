@@ -360,6 +360,7 @@ section{padding:var(--space) 0}
     <div class="cta">
       <h2>Be ready before the inspector visits.</h2>
       <a class="btn" data-wa href="mailto:prakhar@automatehq.co.in">Email us</a>
+      <p class="muted" style="margin-top:12px">Email app did not open? Write to <strong>prakhar@automatehq.co.in</strong> <button type="button" class="btn ghost" id="copymail" style="min-height:36px;padding:0 14px;font-size:15px;margin-left:6px">Copy</button></p>
     </div>
   </section>
 </main>
@@ -377,6 +378,13 @@ section{padding:var(--space) 0}
   document.querySelectorAll("[data-wa]").forEach(function(a){
     a.href=WA?"https://wa.me/"+WA+"?text="+text:"mailto:prakhar@automatehq.co.in?subject=Pharmacy%20compliance%20check&body="+text;
     if(WA){a.target="_blank";a.rel="noopener"}
+  });
+  var cm=document.getElementById("copymail");
+  if(cm)cm.addEventListener("click",function(){
+    var addr="prakhar@automatehq.co.in";
+    function done(){cm.textContent="Copied"}
+    if(navigator.clipboard){navigator.clipboard.writeText(addr).then(done,function(){prompt("Copy this address:",addr)})}
+    else{prompt("Copy this address:",addr)}
   });
   // Self-check
   var items=[].slice.call(document.querySelectorAll(".item")),v=document.getElementById("verdict"),bar=document.getElementById("bar");
