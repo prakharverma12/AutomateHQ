@@ -200,7 +200,7 @@ section{padding:var(--space) 0}
     <a href="#check">Self-check</a>
     <a href="#plans">Plans</a>
     <a href="demo/">Sample page</a>
-    <a class="btn wa" data-wa href="#contact">WhatsApp</a>
+    <a class="btn wa" data-wa href="#contact">Email</a>
     <button type="button" class="theme-t" aria-label="Switch light or dark mode" title="Light / dark mode"></button>
   </nav>
 </div></header>
@@ -212,7 +212,7 @@ section{padding:var(--space) 0}
       <h1>Your pharmacy's compliance, kept in order every week.</h1>
       <p class="lead">The FSDA website is the first step. We also keep your prescription records, cold-chain logs and patient data ready for inspection, and for the rules that come next.</p>
       <div class="acts">
-        <a class="btn wa" data-wa href="#contact">Get a free check on WhatsApp</a>
+        <a class="btn wa" data-wa href="#contact">Get a free check by email</a>
         <a class="btn ghost" href="demo/">See a sample page</a>
       </div>
       <div class="facts"><span>FSDA website live in 48 hours</span><span>Weekly stock update</span><span>Monthly compliance check</span></div>
@@ -332,7 +332,7 @@ section{padding:var(--space) 0}
         <p class="muted" style="font-size:14px;margin-top:6px">Infrastructure costs (sensors, hosting, domain) are charged separately.</p>
       </div>
     </div>
-    <p class="disc">Need several licences or a hospital group? Ask on WhatsApp for a group price.</p>
+    <p class="disc">Need several licences or a hospital group? Email us for a group price.</p>
     <p class="disc">AutomateHQ is an independent service provider. We are not part of, or approved by, the FSDA or any government body. Read the official order for the exact requirements in your district.</p>
   </section>
 
@@ -359,14 +359,14 @@ section{padding:var(--space) 0}
   <section id="contact" style="padding-top:0">
     <div class="cta">
       <h2>Be ready before the inspector visits.</h2>
-      <a class="btn" data-wa href="mailto:prakharvermakv@gmail.com">Message us on WhatsApp</a>
+      <a class="btn" data-wa href="mailto:prakhar@automatehq.co.in">Email us</a>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
   <span>© 2026 AutomateHQ · Kanpur, Uttar Pradesh · UDYAM-UP-43-0217912</span>
-  <a href="mailto:prakharvermakv@gmail.com">prakharvermakv@gmail.com</a>
+  <a href="mailto:prakhar@automatehq.co.in">prakhar@automatehq.co.in</a>
 </div></footer>
 
 <script>
@@ -375,7 +375,7 @@ section{padding:var(--space) 0}
   var WA="";
   var text=encodeURIComponent("Hi, I want a free FSDA compliance check for my pharmacy.\nPharmacy name:\nDistrict:\nHospital or retail:");
   document.querySelectorAll("[data-wa]").forEach(function(a){
-    a.href=WA?"https://wa.me/"+WA+"?text="+text:"mailto:prakharvermakv@gmail.com?subject=Pharmacy%20compliance%20check&body="+text;
+    a.href=WA?"https://wa.me/"+WA+"?text="+text:"mailto:prakhar@automatehq.co.in?subject=Pharmacy%20compliance%20check&body="+text;
     if(WA){a.target="_blank";a.rel="noopener"}
   });
   // Self-check
